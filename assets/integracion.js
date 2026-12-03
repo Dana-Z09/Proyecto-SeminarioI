@@ -10,7 +10,7 @@ const names = [
   "EDA Y MODELOS",
   "RESULTADOS Y LIMITACIONES",
 ];
-const counts = [12, 4, 5];
+const counts = [12, 6, 5];
 const offsets = [0, 4, 8];
 const frame = document.getElementById("viewer");
 let slide = 0,

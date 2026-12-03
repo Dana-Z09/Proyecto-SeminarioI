@@ -5,6 +5,487 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Expositora 2 · Diapositivas 5–8 · Proyecto ML</title>
   <link rel="stylesheet" href="assets/estilos.css">
+
+
+<style>
+  .mlm-slide {
+    gap: clamp(8px, 1.3vh, 14px);
+  }
+
+  .mlm-slide h1 {
+    font-size: clamp(32px, 3.45vw, 55px);
+    margin: 0;
+  }
+
+  .mlm-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .mlm-columns.models {
+    grid-template-columns: 1.18fr 1fr;
+  }
+
+  .mlm-slide .mlm-panel {
+    padding: clamp(14px, 1.6vw, 22px);
+  }
+
+  .mlm-panel h2 {
+    margin: 0 0 11px;
+    font-size: clamp(19px, 1.65vw, 25px);
+  }
+
+  .mlm-card {
+    background: #20364d;
+    border: 1px solid #2a4059;
+    border-radius: 9px;
+    padding: 10px 13px;
+    margin-bottom: 9px;
+  }
+
+  .mlm-card strong {
+    display: block;
+    color: #eef4fa;
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+
+  .mlm-card p {
+    color: #aabbd0;
+    font-size: 14px;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .mlm-tag {
+    display: inline-block;
+    color: #35d6ba;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    margin-bottom: 4px;
+  }
+
+  .mlm-model-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .mlm-model-table th,
+  .mlm-model-table td {
+    font-size: 14px;
+    padding: 10px 6px;
+    text-align: left;
+    border-bottom: 1px solid #2a4059;
+    vertical-align: middle;
+  }
+
+  .mlm-model-table th {
+    color: #35d6ba;
+  }
+
+  .mlm-model-table td:last-child {
+    color: #aabbd0;
+  }
+
+  .mlm-process {
+    padding: 10px 12px;
+    border-left: 3px solid #35d6ba;
+    margin-bottom: 12px;
+    background: #20364d;
+    border-radius: 5px;
+  }
+
+  .mlm-process strong {
+    color: #35d6ba;
+    font-size: 15px;
+  }
+
+  .mlm-process p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .mlm-banner {
+    background: #173345;
+    border-left: 3px solid #35d6ba;
+    border-radius: 8px;
+    padding: 12px 17px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .mlm-banner b {
+    color: #35d6ba;
+  }
+
+  .mlm-counts {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .mlm-count {
+    text-align: center;
+  }
+
+  .mlm-count strong {
+    display: block;
+    font-size: 27px;
+    color: #35d6ba;
+  }
+
+  .mlm-count small {
+    color: #aabbd0;
+    font-size: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .mlm-columns,
+    .mlm-columns.models {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<style>
+  /* Visualización de los seis pliegues expansivos */
+  #expo2-validacion-temporal .cv-panel {
+    padding: 16px 20px;
+  }
+
+  #expo2-validacion-temporal .cv-legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: #aabbd0;
+    font-size: 13px;
+    margin: 10px 0 16px;
+  }
+
+  #expo2-validacion-temporal .cv-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  #expo2-validacion-temporal .cv-legend i {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+  }
+
+  #expo2-validacion-temporal .cv-row,
+  #expo2-validacion-temporal .cv-header {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) 105px;
+    gap: 10px;
+    align-items: center;
+  }
+
+  #expo2-validacion-temporal .cv-row {
+    margin-bottom: 8px;
+    font-size: clamp(11px, 0.95vw, 15px);
+  }
+
+  #expo2-validacion-temporal .cv-months,
+  #expo2-validacion-temporal .cv-bar {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  #expo2-validacion-temporal .cv-months {
+    color: #aabbd0;
+    text-align: center;
+    font-size: clamp(9px, 0.75vw, 12px);
+    margin-bottom: 6px;
+  }
+
+  #expo2-validacion-temporal .cv-bar {
+    height: 22px;
+  }
+
+  #expo2-validacion-temporal .cv-bar span {
+    border-radius: 3px;
+  }
+
+  #expo2-validacion-temporal .cv-train {
+    background: #35d6ba;
+  }
+
+  #expo2-validacion-temporal .cv-gap {
+    background: #f3b75d;
+  }
+
+  #expo2-validacion-temporal .cv-val {
+    background: #8aa9dc;
+  }
+
+  #expo2-validacion-temporal .cv-future {
+    background: #263b50;
+  }
+
+  #expo2-validacion-temporal .cv-date {
+    color: #aabbd0;
+    font-size: 12px;
+    text-align: right;
+  }
+  
+/* Tamaño intermedio: validación temporal */
+
+#expo2-validacion-temporal {
+  gap: 10px;
+}
+
+#expo2-validacion-temporal h1 {
+  font-size: clamp(32px, 3.3vw, 54px);
+}
+
+#expo2-validacion-temporal .subtitle {
+  font-size: 16px;
+}
+
+#expo2-validacion-temporal .timeline {
+  min-height: 75px;
+}
+
+#expo2-validacion-temporal .timeline > div {
+  padding: 10px 5px;
+  font-size: 14px;
+}
+
+#expo2-validacion-temporal .cv-panel {
+  padding: 14px 18px;
+}
+
+#expo2-validacion-temporal .cv-panel h2 {
+  font-size: 23px;
+}
+
+#expo2-validacion-temporal .cv-legend {
+  margin: 7px 0 12px;
+  font-size: 13px;
+}
+
+#expo2-validacion-temporal .cv-row {
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+#expo2-validacion-temporal .cv-bar {
+  height: 24px;
+}
+
+#expo2-validacion-temporal .call {
+  padding: 12px 16px;
+  font-size: 15px;
+}
+
+/* Selección del modelo: lámina original 08 */
+
+#diapositiva-08 {
+  gap: 10px;
+}
+
+#diapositiva-08 h1 {
+  font-size: clamp(32px, 3.25vw, 54px);
+  margin: 0;
+}
+
+#diapositiva-08 .grid {
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+#diapositiva-08 .panel {
+  padding: 15px 18px;
+}
+
+#diapositiva-08 .panel h2 {
+  font-size: 21px;
+  margin: 0 0 9px;
+}
+
+#diapositiva-08 .chart {
+  height: clamp(210px, 29vh, 280px);
+}
+
+#diapositiva-08 .selection-caption {
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 7px;
+  color: #aabbd0;
+}
+
+#diapositiva-08 .selection-caption b {
+  color: #35d6ba;
+}
+
+#diapositiva-08 .selection-decision {
+  background: #173345;
+  border-left: 3px solid #35d6ba;
+  border-radius: 9px;
+  padding: 13px 17px;
+}
+
+#diapositiva-08 .selection-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+#diapositiva-08 .selection-metrics div {
+  border-right: 1px solid #2a4059;
+}
+
+#diapositiva-08 .selection-metrics div:last-child {
+  border-right: 0;
+}
+
+#diapositiva-08 .selection-metrics strong {
+  display: block;
+  color: #eef4fa;
+  font-size: 22px;
+}
+
+#diapositiva-08 .selection-metrics small {
+  color: #aabbd0;
+  font-size: 12px;
+}
+
+/* Distribución 45 % izquierda / 55 % derecha */
+#diapositiva-08 > .grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 14px;
+}
+
+#diapositiva-08 > .grid > .panel {
+  min-width: 0;
+}
+
+/* Gráfica izquierda */
+#diapositiva-08 #features {
+  width: 100%;
+  height: clamp(250px, 30vh, 310px);
+}
+
+/* Gráfica derecha: mayor altura */
+#diapositiva-08 #compare {
+  width: 100%;
+  height: clamp(295px, 35vh, 365px);
+}
+
+/* Reducir espacio desperdiciado */
+#diapositiva-08 .panel {
+  padding: 14px 17px;
+}
+
+#diapositiva-08 .selection-caption {
+  margin-top: 5px;
+}
+
+
+</style>
+
+
+<style>
+  .expo2-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .expo2-stat {
+    background: #132238;
+    border: 1px solid #2a4059;
+    border-radius: 15px;
+    padding: 16px 22px;
+  }
+
+  .expo2-stat .value {
+    color: #35d6ba;
+    font-size: clamp(36px, 4.8vw, 70px);
+    font-weight: 750;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+
+  .expo2-stat .label {
+    color: #aabbd0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .expo2-stat p {
+    font-size: clamp(14px, 1.15vw, 19px);
+  }
+
+  .expo2-window-panel {
+    background: #132238;
+    border: 1px solid #2a4059;
+    border-radius: 15px;
+    padding: 18px 22px;
+  }
+
+  .expo2-window-grid {
+    display: grid;
+    grid-template-columns: 120px repeat(5, minmax(0, 1fr));
+    gap: 7px;
+    margin-top: 15px;
+  }
+
+  .expo2-window-grid > div {
+    padding: 10px 5px;
+    text-align: center;
+    border-radius: 7px;
+    font-size: clamp(11px, 1vw, 16px);
+  }
+
+  .expo2-window-grid .history {
+    background: #245c55;
+    color: #eafffa;
+  }
+
+  .expo2-window-grid .target {
+    background: #385c85;
+    color: #ffffff;
+  }
+
+  .expo2-window-grid .empty {
+    background: #1b2c41;
+    color: #70869a;
+  }
+
+  .expo2-window-grid .heading {
+    background: transparent;
+    color: #aabbd0;
+    font-weight: 700;
+  }
+
+  .expo2-legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    color: #aabbd0;
+    font-size: 13px;
+  }
+
+  @media (max-width: 700px) {
+    .expo2-stats { grid-template-columns: 1fr; }
+    .expo2-window-grid { grid-template-columns: 75px repeat(5, minmax(0, 1fr)); gap: 3px; }
+    .expo2-window-grid > div { padding: 8px 2px; font-size: 10px; }
+  }
+</style>
+
 </head>
 <body>
   <!-- Diapositivas 5 a 8: edita los bloques <section> de aquí abajo. -->
@@ -12,10 +493,17 @@
 <div class="progress" id="progress"></div>
 <main id="deck">
   <!-- ============ DIAPOSITIVA 05: INICIO ============ -->
-<section class="slide" id="diapositiva-05">
- <div class="eyebrow">
-  05 / Estacionalidad
- </div>
+<section class="slide" id="diapositiva-12">
+<div class="eyebrow"
+     style="display:flex; align-items:center; gap:12px;
+            color:#35d6ba; font-weight:700;
+            letter-spacing:0.12em; font-size:15px;">
+
+  <i style="display:block; width:34px; height:2px;
+            background:#35d6ba;"></i>
+
+  12 / ESTACIONALIDAD
+</div>
  <h1>
   Una asociaci&oacute;n no garantiza una mejora
  </h1>
@@ -34,6 +522,7 @@
    </div>
    <div class="chart" id="season">
    </div>
+   <small>Fuente: EDA transaccional · período completo</small>
   </div>
   <div class="panel">
    <h2>
@@ -41,6 +530,17 @@
    </h2>
    <div class="chart" id="quarter">
    </div>
+   <small>Fuente: Base de aprendizaje · conjunto de entrenamiento</small>
+   <div style="font-size:14px; color:#aabbd0; margin-top:8px;
+            line-height:1.6;">
+  <strong style="color:#35d6ba;">AP · Regresión logística</strong>
+  <br>
+  RFM: 0,5629 → RFM + trimestre: 0,5628
+  <br>
+  <span style="color:#f3b75d;">
+    ΔAP = −0,0001 · Mejora prácticamente nula
+  </span>
+</div>
   </div>
  </div>
  <div class="call">
@@ -53,165 +553,777 @@
 
   <!-- ============ DIAPOSITIVA 05: FIN ============== -->
   <!-- ============ DIAPOSITIVA 06: INICIO ============ -->
-<section class="slide" id="diapositiva-06">
- <div class="eyebrow">
-  06 / Evaluaci&oacute;n temporal
- </div>
- <h1>
-  El pasado debe preceder al futuro
- </h1>
- <div class="grid">
-  <div class="panel">
-   <div class="big">
-    69,96 %
-   </div>
-   <p>
-    Clientes activos en m&uacute;ltiples meses
-   </p>
+<section class="slide" id="diapositiva-13">
+<div class="eyebrow"
+     style="display:flex; align-items:center; gap:12px;
+            color:#35d6ba; font-weight:700;
+            letter-spacing:0.12em; font-size:15px;">
+
+  <i style="display:block; width:34px; height:2px;
+            background:#35d6ba;"></i>
+
+  13 / DEPENDENCIA ENTRE OBSERVACIONES
+</div>
+
+  <h1>
+    ¿Por qué no dividimos los datos
+    <span class="accent">aleatoriamente?</span>
+  </h1>
+
+  <!-- Dos hallazgos -->
+  <div class="expo2-stats">
+
+    <div class="expo2-stat">
+      <div class="label">EDA transaccional</div>
+      <div class="value">69,96 %</div>
+      <p>
+        De los clientes realizó compras
+        en múltiples meses.
+      </p>
+      <small>Fuente: EDA · transacciones originales</small>
+    </div>
+
+    <div class="expo2-stat">
+      <div class="label">Base de entrenamiento</div>
+      <div class="value">95,94 %</div>
+      <p>
+        De los clientes aparece
+        en varios cortes mensuales.
+      </p>
+      <small>Fuente: Modelos · conjunto train</small>
+    </div>
+
   </div>
-  <div class="panel">
-   <div class="big">
-    95,94 %
-   </div>
-   <p>
-    Clientes de entrenamiento repetidos en varios cortes
-   </p>
+
+  <!-- Esquema ilustrativo -->
+  <div class="expo2-window-panel">
+
+    <h2>Un mismo cliente puede aparecer varias veces</h2>
+    <p style="color:#aabbd0; font-size:15px;">
+      Ejemplo ilustrativo: ventanas de dos meses
+      de historial y uno de predicción.
+    </p>
+
+    <div class="expo2-window-grid">
+
+      <!-- Encabezados -->
+      <div class="heading">Corte</div>
+      <div class="heading">Enero</div>
+      <div class="heading">Febrero</div>
+      <div class="heading">Marzo</div>
+      <div class="heading">Abril</div>
+      <div class="heading">Mayo</div>
+
+      <!-- Corte 1 -->
+      <div class="heading">1 marzo</div>
+      <div class="history">Historial</div>
+      <div class="history">Historial</div>
+      <div class="target">Objetivo</div>
+      <div class="empty">—</div>
+      <div class="empty">—</div>
+
+      <!-- Corte 2 -->
+      <div class="heading">1 abril</div>
+      <div class="empty">—</div>
+      <div class="history">Historial</div>
+      <div class="history">Historial</div>
+      <div class="target">Objetivo</div>
+      <div class="empty">—</div>
+
+      <!-- Corte 3 -->
+      <div class="heading">1 mayo</div>
+      <div class="empty">—</div>
+      <div class="empty">—</div>
+      <div class="history">Historial</div>
+      <div class="history">Historial</div>
+      <div class="target">Objetivo</div>
+
+    </div>
+
+    <div class="expo2-legend">
+      <span>🟩 Historial utilizado para calcular X</span>
+      <span>🟦 Mes en el que se observa Y</span>
+    </div>
+
+    <small>
+      Las ventanas reutilizan meses y pueden
+      corresponder al mismo cliente.
+    </small>
+
   </div>
- </div>
- <div class="timeline">
-  <div style="flex:13">
-   TRAIN &middot; 13 meses
-   <br/>
-   Feb 2010&ndash;Feb 2011
+
+  <div class="call">
+    <b class="accent">IDEA CLAVE · </b>
+    Dividir aleatoriamente observaciones relacionadas
+    puede comprometer la evaluación del modelo.
   </div>
-  <div style="flex:1;background:#6a4e32">
-   Mar
-   <br/>
-   Embargo
-  </div>
-  <div style="flex:4;background:#245c55">
-   VAL &middot; 4
-   <br/>
-   Abr&ndash;Jul
-  </div>
-  <div style="flex:1;background:#6a4e32">
-   Ago
-   <br/>
-   Embargo
-  </div>
-  <div style="flex:3;background:#385c85">
-   TEST &middot; 3
-   <br/>
-   Sep&ndash;Nov
-  </div>
- </div>
- <div class="call">
-  6 pliegues expansivos &middot; dependencia intracliente no eliminada
- </div>
- <div class="source">
-  Modelos &middot; partici&oacute;n experimental y validaci&oacute;n cruzada
- </div>
+
 </section>
 
   <!-- ============ DIAPOSITIVA 06: FIN ============== -->
-  <!-- ============ DIAPOSITIVA 07: INICIO ============ -->
-<section class="slide" id="diapositiva-07">
- <div class="eyebrow">
-  07 / Metodolog&iacute;a
- </div>
- <h1>
-  Cinco algoritmos, tres referencias
- </h1>
- <div class="grid">
-  <div class="panel">
-   <h2>
-    Modelos candidatos
-   </h2>
-   <p>
-    Regresi&oacute;n log&iacute;stica &middot; KNN &middot; SVM lineal &middot; &Aacute;rbol de decisi&oacute;n &middot; Random Forest
-   </p>
-   <small>
-    Log y escalado para lineales y KNN, ajustados dentro de cada pliegue.
-   </small>
-  </div>
-  <div class="panel">
-   <h2>
-    L&iacute;neas base
-   </h2>
-   <p>
-    Mayoritaria &middot; Siempre positivo
-   </p>
-   <div class="metric accent">
-    Frecuencia &ge; 2
-   </div>
-   <small>
-    Mediana de frecuencia en train = 1 factura
-   </small>
-  </div>
- </div>
- <div class="flow">
-  <div class="step">
-   <b class="accent">
-    AP
-   </b>
-   <br/>
-   Selecci&oacute;n de hiperpar&aacute;metros
-  </div>
-  <div class="step">
-   <b class="accent">
-    F1
-   </b>
-   <br/>
-   Umbral en validaci&oacute;n externa
-  </div>
- </div>
- <div class="source">
-  Modelos &middot; preprocesamiento, m&eacute;tricas y l&iacute;neas base
- </div>
-</section>
 
-  <!-- ============ DIAPOSITIVA 07: FIN ============== -->
-  <!-- ============ DIAPOSITIVA 08: INICIO ============ -->
+
+<!-- LÁMINA: VALIDACIÓN TEMPORAL -->
+<section class="slide" id="expo2-validacion-temporal">
+
+  <div class="eyebrow"
+       style="display:flex; align-items:center; gap:12px;
+              color:#35d6ba; font-weight:700;
+              letter-spacing:0.12em; font-size:15px;">
+
+    <i style="display:block; width:34px; height:2px;
+              background:#35d6ba;"></i>
+
+    14 / VALIDACIÓN TEMPORAL
+  </div>
+
+  <h1>
+    El pasado debe preceder al
+    <span class="accent">futuro</span>
+  </h1>
+
+  <p class="subtitle">
+    Partición cronológica para reducir el riesgo
+    de fuga temporal.
+  </p>
+
+  <!-- PARTICIÓN GENERAL -->
+  <div class="timeline">
+
+    <div style="flex:13">
+      TRAIN · 13 meses
+      <br>Feb 2010–Feb 2011
+    </div>
+
+    <div style="flex:1; background:#6a4e32">
+      Mar
+      <br>Embargo
+    </div>
+
+    <div style="flex:4; background:#245c55">
+      VAL · 4 meses
+      <br>Abr–Jul
+    </div>
+
+    <div style="flex:1; background:#6a4e32">
+      Ago
+      <br>Embargo
+    </div>
+
+    <div style="flex:3; background:#385c85">
+      TEST · 3 meses
+      <br>Sep–Nov
+    </div>
+
+  </div>
+
+  <!-- VALIDACIÓN CRUZADA DENTRO DE TRAIN -->
+  <div class="panel cv-panel">
+
+    <h2>¿Cómo validamos dentro de entrenamiento?</h2>
+
+    <p style="font-size:15px; color:#aabbd0;
+              margin:4px 0;">
+      Seis pliegues expansivos, cada uno con
+      un mes de embargo antes de validar.
+    </p>
+
+    <!-- LEYENDA -->
+    <div class="cv-legend">
+      <span>
+        <i style="background:#35d6ba"></i>
+        Entrenamiento
+      </span>
+
+      <span>
+        <i style="background:#f3b75d"></i>
+        Embargo
+      </span>
+
+      <span>
+        <i style="background:#8aa9dc"></i>
+        Validación interna
+      </span>
+    </div>
+
+    <!-- ENCABEZADOS DE MESES -->
+    <div class="cv-header">
+      <div></div>
+
+      <div class="cv-months">
+        <span>Feb</span>
+        <span>Mar</span>
+        <span>Abr</span>
+        <span>May</span>
+        <span>Jun</span>
+        <span>Jul</span>
+        <span>Ago</span>
+        <span>Sep</span>
+        <span>Oct</span>
+        <span>Nov</span>
+        <span>Dic</span>
+        <span>Ene</span>
+        <span>Feb</span>
+      </div>
+
+      <div class="cv-date">Mes validado</div>
+    </div>
+
+    <!-- PLIEGUE 1 -->
+    <div class="cv-row">
+      <b>Pliegue 1</b>
+      <div class="cv-bar">
+        <span class="cv-train"
+              style="grid-column:span 6"
+              title="Train: febrero–julio 2010"></span>
+        <span class="cv-gap"
+              title="Embargo: agosto 2010"></span>
+        <span class="cv-val"
+              title="Validación: septiembre 2010"></span>
+        <span class="cv-future"
+              style="grid-column:span 5"></span>
+      </div>
+      <span class="cv-date">Sep 2010</span>
+    </div>
+
+    <!-- PLIEGUE 2 -->
+    <div class="cv-row">
+      <b>Pliegue 2</b>
+      <div class="cv-bar">
+        <span class="cv-train"
+              style="grid-column:span 7"
+              title="Train: febrero–agosto 2010"></span>
+        <span class="cv-gap"
+              title="Embargo: septiembre 2010"></span>
+        <span class="cv-val"
+              title="Validación: octubre 2010"></span>
+        <span class="cv-future"
+              style="grid-column:span 4"></span>
+      </div>
+      <span class="cv-date">Oct 2010</span>
+    </div>
+
+    <!-- PLIEGUE 3 -->
+    <div class="cv-row">
+      <b>Pliegue 3</b>
+      <div class="cv-bar">
+        <span class="cv-train"
+              style="grid-column:span 8"
+              title="Train: febrero–septiembre 2010"></span>
+        <span class="cv-gap"
+              title="Embargo: octubre 2010"></span>
+        <span class="cv-val"
+              title="Validación: noviembre 2010"></span>
+        <span class="cv-future"
+              style="grid-column:span 3"></span>
+      </div>
+      <span class="cv-date">Nov 2010</span>
+    </div>
+
+    <!-- PLIEGUE 4 -->
+    <div class="cv-row">
+      <b>Pliegue 4</b>
+      <div class="cv-bar">
+        <span class="cv-train"
+              style="grid-column:span 9"
+              title="Train: febrero–octubre 2010"></span>
+        <span class="cv-gap"
+              title="Embargo: noviembre 2010"></span>
+        <span class="cv-val"
+              title="Validación: diciembre 2010"></span>
+        <span class="cv-future"
+              style="grid-column:span 2"></span>
+      </div>
+      <span class="cv-date">Dic 2010</span>
+    </div>
+
+    <!-- PLIEGUE 5 -->
+    <div class="cv-row">
+      <b>Pliegue 5</b>
+      <div class="cv-bar">
+        <span class="cv-train"
+              style="grid-column:span 10"
+              title="Train: febrero–noviembre 2010"></span>
+        <span class="cv-gap"
+              title="Embargo: diciembre 2010"></span>
+        <span class="cv-val"
+              title="Validación: enero 2011"></span>
+        <span class="cv-future"></span>
+      </div>
+      <span class="cv-date">Ene 2011</span>
+    </div>
+
+    <!-- PLIEGUE 6 -->
+    <div class="cv-row">
+      <b>Pliegue 6</b>
+      <div class="cv-bar">
+        <span class="cv-train"
+              style="grid-column:span 11"
+              title="Train: febrero–diciembre 2010"></span>
+        <span class="cv-gap"
+              title="Embargo: enero 2011"></span>
+        <span class="cv-val"
+              title="Validación: febrero 2011"></span>
+      </div>
+      <span class="cv-date">Feb 2011</span>
+    </div>
+
+    <small style="color:#91a7bc; display:block;
+                  margin-top:10px;">
+      Feb–Dic: 2010 · Ene–Feb: 2011.
+      Cada pliegue aumenta el historial de ajuste.
+      Fuente: Modelos_Proyecto_ML · TimeSeriesSplit.
+    </small>
+
+  </div>
+
+  <div class="call">
+    <b>IDEA CLAVE</b>
+    Respetamos el orden temporal y reducimos el
+    solapamiento entre conjuntos, aunque no eliminamos
+    la dependencia entre observaciones del mismo cliente.
+  </div>
+
+</section>
+<!-- FIN DE VALIDACIÓN TEMPORAL -->
+
+
+ 
+
+<!-- DIAPOSITIVA 07: REFERENCIAS Y MÉTRICAS -->
+<section class="slide mlm-slide" id="diapositiva-07">
+
+  <div class="eyebrow"
+       style="display:flex;align-items:center;gap:12px;
+              color:#35d6ba;font-weight:700;
+              letter-spacing:.12em;font-size:15px;">
+    <i style="display:block;width:34px;height:2px;
+              background:#35d6ba;"></i>
+    15 / REFERENCIAS Y MÉTRICAS
+  </div>
+
+  <h1>
+    ¿Cómo sabemos si un modelo
+    <span class="accent">aporta valor?</span>
+  </h1>
+
+  <p class="subtitle">
+    Lo comparamos con reglas sencillas y evaluamos
+    distintas dimensiones de su desempeño.
+  </p>
+
+  <div class="mlm-columns">
+
+    <!-- LÍNEAS BASE -->
+    <div class="panel mlm-panel">
+      <h2>Tres puntos de referencia</h2>
+
+      <div class="mlm-card">
+        <span class="mlm-tag">REFERENCIA TRIVIAL</span>
+        <strong>Clase mayoritaria: siempre 0</strong>
+        <p>
+          Predice que ningún cliente recompra.
+          Permite evidenciar las limitaciones
+          de la exactitud (Accuracy).
+        </p>
+      </div>
+
+      <div class="mlm-card">
+        <span class="mlm-tag">REFERENCIA TRIVIAL</span>
+        <strong>Siempre positivo: siempre 1</strong>
+        <p>
+          Predice recompra para todos.
+          Maximiza el recall, pero genera
+          numerosos falsos positivos.
+        </p>
+      </div>
+
+      <div class="mlm-card"
+           style="border-color:#35d6ba;
+                  background:#173b39;">
+        <span class="mlm-tag">REFERENCIA HEURÍSTICA</span>
+        <strong>Frecuencia ≥ 2 facturas</strong>
+        <p>
+          Clasifica como recompra a quienes
+          compraron al menos dos veces
+          durante el historial de dos meses.
+        </p>
+      </div>
+
+      <small>
+        Umbral fijado previamente.
+        Mediana de frecuencia en train = 1.
+      </small>
+    </div>
+
+    <!-- MÉTRICAS -->
+    <div class="panel mlm-panel">
+      <h2>Tres criterios, tres funciones</h2>
+
+      <div class="mlm-card">
+        <span class="mlm-tag">SELECCIÓN DE HIPERPARÁMETROS</span>
+        <strong style="color:#35d6ba;">
+          Average Precision (AP)
+        </strong>
+        <p>
+          Resume la curva precisión-recall
+          y evalúa la capacidad de ordenar
+          clientes sin fijar un umbral.
+        </p>
+      </div>
+
+      <div class="mlm-card">
+        <span class="mlm-tag">DECISIÓN BINARIA</span>
+        <strong style="color:#8aa9dc;">
+          F1-Score
+        </strong>
+        <p>
+          Combina precisión y recall.
+          Se utiliza para elegir el umbral
+          sobre validación externa.
+        </p>
+      </div>
+
+      <div class="mlm-card">
+        <span class="mlm-tag">APLICACIÓN COMERCIAL</span>
+        <strong style="color:#f3b75d;">
+          Precision@20 %
+        </strong>
+        <p>
+          Mide qué proporción recompra entre
+          el 20 % de clientes mejor
+          posicionados por el modelo.
+        </p>
+      </div>
+
+      <small>
+        También evaluamos ROC-AUC,
+        precisión, recall y Accuracy.
+      </small>
+    </div>
+
+  </div>
+
+  <div class="mlm-banner">
+    <b>IDEA CLAVE · </b>
+    No basta con superar una regla trivial:
+    buscamos ordenar bien a los clientes
+    y convertir ese ordenamiento en decisiones útiles.
+  </div>
+
+  <div class="source">
+    Fuente: Modelos_Proyecto_ML ·
+    Líneas base y protocolo de evaluación
+  </div>
+
+</section>
+<!-- FIN DE DIAPOSITIVA 07 -->
+
+<!-- DIAPOSITIVA 08: MODELOS Y OPTIMIZACIÓN -->
+<section class="slide mlm-slide" id="expo2-modelos-ajuste">
+
+  <div class="eyebrow"
+       style="display:flex;align-items:center;gap:12px;
+              color:#35d6ba;font-weight:700;
+              letter-spacing:.12em;font-size:15px;">
+    <i style="display:block;width:34px;height:2px;
+              background:#35d6ba;"></i>
+    16 / MODELOS Y OPTIMIZACIÓN
+  </div>
+
+  <h1>
+    Cinco maneras de
+    <span class="accent">aprender del historial</span>
+  </h1>
+
+  <div class="mlm-columns models">
+
+    <!-- ALGORITMOS E HIPERPARÁMETROS -->
+    <div class="panel mlm-panel">
+
+      <h2>Hiperparámetros explorados</h2>
+
+      <table class="mlm-model-table">
+        <thead>
+          <tr>
+            <th>Algoritmo</th>
+            <th>Búsqueda realizada</th>
+            <th>Configs.</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Regresión logística</td>
+            <td>
+              C = 0,001 a 1000
+              <br><small>Regularización L2</small>
+            </td>
+            <td>7</td>
+          </tr>
+
+          <tr>
+            <td>SVM lineal</td>
+            <td>
+              C = 0,001 a 10
+              <br><small>5 valores</small>
+            </td>
+            <td>5</td>
+          </tr>
+
+          <tr>
+            <td>KNN</td>
+            <td>
+              k = 5, 11, 21, 31, 51
+              <br><small>Distancia euclidiana</small>
+            </td>
+            <td>5</td>
+          </tr>
+
+          <tr>
+            <td>Árbol de decisión</td>
+            <td>
+              Profundidad: 1, 3, 5, 8
+              <br><small>Hoja mínima: 30 o 100</small>
+            </td>
+            <td>8</td>
+          </tr>
+
+          <tr>
+            <td>Random Forest</td>
+            <td>
+              Profundidad: 5 o 10
+              <br><small>Hoja mínima: 20 o 50</small>
+              <br><small>100 árboles fijos</small>
+            </td>
+            <td>4</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+
+    <!-- PIPELINES -->
+    <div class="panel mlm-panel">
+
+      <h2>Preprocesamiento diferenciado</h2>
+
+      <div class="mlm-process">
+        <strong>Regresión logística · SVM · KNN</strong>
+        <p>
+          log1p en Gasto, TicketPromedio
+          y Unidades.
+        </p>
+        <p>
+          Estandarización numérica
+          + One-Hot del trimestre.
+        </p>
+      </div>
+
+      <div class="mlm-process"
+           style="border-color:#8aa9dc;">
+        <strong style="color:#8aa9dc;">
+          Árbol de decisión · Random Forest
+        </strong>
+        <p>
+          Variables numéricas sin escalar
+          + One-Hot del trimestre.
+        </p>
+      </div>
+
+      <div class="mlm-card"
+           style="background:#173b39;
+                  border-color:#35d6ba;">
+        <span class="mlm-tag">CONTROL METODOLÓGICO</span>
+        <strong>Pipeline dentro de cada pliegue</strong>
+        <p>
+          Las transformaciones se ajustan
+          únicamente con los datos disponibles
+          para entrenar en ese pliegue.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RESUMEN DE BÚSQUEDA -->
+  <div class="mlm-banner">
+
+    <div style="font-weight:700;">
+      Búsqueda de hiperparámetros con GridSearchCV
+    </div>
+
+    <div class="mlm-counts">
+
+      <div class="mlm-count">
+        <strong>29</strong>
+        <small>configuraciones</small>
+      </div>
+
+      <span style="color:#aabbd0;">×</span>
+
+      <div class="mlm-count">
+        <strong>6</strong>
+        <small>pliegues temporales</small>
+      </div>
+
+      <span style="color:#aabbd0;">=</span>
+
+      <div class="mlm-count">
+        <strong>174</strong>
+        <small>ajustes de CV</small>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;
+                font-size:13px;
+                color:#aabbd0;
+                margin-top:8px;">
+      Selección de hiperparámetros mediante
+      Average Precision promedio.
+    </div>
+
+  </div>
+
+  <div class="source">
+    Fuente: Modelos_Proyecto_ML ·
+    Pipelines y GridSearchCV
+  </div>
+
+</section>
+<!-- FIN DE DIAPOSITIVA 08 -->
+
+
+<!-- ============ DIAPOSITIVA 08: SELECCIÓN ============ -->
 <section class="slide" id="diapositiva-08">
- <div class="eyebrow">
-  08 / Selecci&oacute;n
- </div>
- <h1>
-  Rendimiento comparable, menor complejidad
- </h1>
- <div class="grid">
-  <div class="panel">
-   <h2>
-    Caracter&iacute;sticas &middot; LR
-   </h2>
-   <div class="chart" id="features">
-   </div>
-   <small>
-    Mejora estad&iacute;sticamente significativa.
-   </small>
-  </div>
-  <div class="panel">
-   <div class="tabs">
-    <button class="active" onclick="compare('cv',this)">
-     Validaci&oacute;n cruzada
-    </button>
-    <button onclick="compare('val',this)">
-     Validaci&oacute;n externa
-    </button>
-   </div>
-   <div class="chart" id="compare">
-   </div>
-  </div>
- </div>
- <div class="call">
-  Regresi&oacute;n log&iacute;stica &middot; L2 &middot; C = 0,1 &middot; umbral = 0,2734. IC de diferencia LR&ndash;RF en validaci&oacute;n incluye cero.
- </div>
- <div class="source">
-  Modelos &middot; experimentos de caracter&iacute;sticas y selecci&oacute;n
- </div>
-</section>
 
-  <!-- ============ DIAPOSITIVA 08: FIN ============== -->
+  <div class="eyebrow"
+       style="display:flex;align-items:center;gap:12px;
+              color:#35d6ba;font-weight:700;
+              letter-spacing:.12em;font-size:15px;">
+    <i style="display:block;width:34px;height:2px;
+              background:#35d6ba;"></i>
+    17 / SELECCIÓN DEL MODELO
+  </div>
+
+  <h1>
+    Rendimiento comparable,
+    <span class="accent">menor complejidad</span>
+  </h1>
+
+  <div class="grid">
+
+    <!-- EXPERIMENTO DE CARACTERÍSTICAS -->
+    <div class="panel">
+
+      <h2>¿Las variables adicionales aportan?</h2>
+
+      <div class="chart" id="features"></div>
+
+      <div class="selection-caption">
+        <b>RFM: 0,5629</b> ·
+        RFM + trimestre: 0,5628 ·
+        <b>9 variables: 0,5812</b>
+      </div>
+
+      <div class="selection-caption">
+        Mejora de AP de
+        <b>+0,0183</b> frente a RFM.
+        IC 95 %: [0,0096; 0,0271].
+      </div>
+
+      <small>
+        Regresión logística ·
+        validación cruzada temporal
+      </small>
+
+    </div>
+
+    <!-- COMPARACIÓN DE ALGORITMOS -->
+    <div class="panel">
+
+      <h2>¿Random Forest es realmente superior?</h2>
+
+      <div class="tabs">
+
+        <button class="active"
+                onclick="compare('cv',this)">
+          Validación cruzada
+        </button>
+
+        <button onclick="compare('val',this)">
+          Validación externa
+        </button>
+
+      </div>
+
+      <div class="chart" id="compare"></div>
+
+      <div class="selection-caption">
+        AP externo:
+        <b>RF = 0,6140</b> ·
+        <b>LR = 0,6116</b>
+      </div>
+
+      <div class="selection-caption">
+        Diferencia RF − LR:
+        +0,0023.
+        IC 95 %:
+        <b>[-0,0011; 0,0058]</b>.
+        Incluye cero.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- DECISIÓN FINAL -->
+  <div class="selection-decision">
+
+    <div style="color:#35d6ba;
+                font-size:16px;
+                font-weight:700;">
+      MODELO SELECCIONADO · REGRESIÓN LOGÍSTICA
+    </div>
+
+    <div class="selection-caption"
+         style="margin-top:4px;">
+      AP competitivo frente a Random Forest,
+      con menor complejidad y mayor interpretabilidad.
+    </div>
+
+    <div class="selection-metrics">
+
+      <div>
+        <strong>9</strong>
+        <small>9 características de E3 · 11 columnas tras One-Hot</small>
+      </div>
+
+      <div>
+        <strong>C = 0,1</strong>
+        <small>Regularización L2</small>
+      </div>
+
+      <div>
+        <strong>0,2734</strong>
+        <small>Umbral elegido por F1</small>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="source">
+    Fuente: Modelos_Proyecto_ML ·
+    Comparación de características y selección
+    en validación · Selección fundamentada en entrenamiento y validación
+  </div>
+
+</section>
+<!-- ============ FIN DIAPOSITIVA 08 ============ -->
+
 </main>
 <aside class="notes" hidden="" id="notes"></aside>
 <footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer>
@@ -223,7 +1335,79 @@
   // Solo configura qué cuatro diapositivas pertenecen a esta expositora.
   window.ML_EXPOSITORA = { offset: 4, label: "EXPOSITORA 2 · EDA Y MODELOS" };
 </script>
+
+
 <script src="assets/graficas.js"></script>
+
+<script>
+  // Mostrar valores encima de las barras de selección
+
+  const chartSinEtiquetas = chart;
+
+  chart = function(id, traces, extra = {}) {
+
+    if (id === 'features' || id === 'compare') {
+
+      traces = traces.map(t => ({
+        ...t,
+        marker: id === 'features'
+          ? { ...t.marker, color: ['#35d6ba', '#8aa9dc'] }
+          : id === 'compare'
+            ? {
+                ...t.marker,
+                color: t.x.map(nombre =>
+                  nombre === 'Regresión logística'
+                    ? '#f3b75d'
+                    : '#35d6ba'
+                )
+              }
+            : t.marker,
+        text: t.y.map(v => Number(v).toFixed(4)),
+        textposition: 'outside',
+        textfont: {
+          size: 16,
+          color: '#eef4fa'
+        },
+        cliponaxis: false
+      }));
+
+      extra = {
+        ...extra,
+        margin: {
+          l: 55,
+          r: 15,
+          t: 45,
+          b: id === 'compare' ? 105 : 65,
+          ...(extra.margin || {})
+        }
+      };
+    }
+
+    return chartSinEtiquetas(id, traces, extra);
+  };
+</script>
+
+<script>
+  const dibujarOriginal = draw;
+
+  draw = function(i) {
+    // Gráficas de estacionalidad
+    if (i === 4) {
+      return dibujarOriginal(4);
+    }
+
+    // Gráficas de selección del modelo
+    if (i === 9) {
+      return dibujarOriginal(7);
+    }
+
+    // Las demás láminas no utilizan draw()
+  };
+</script>
+
+
 <script src="assets/navegacion.js"></script>
+
+
 </body>
 </html>
