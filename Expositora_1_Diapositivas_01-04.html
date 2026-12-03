@@ -1,237 +1,139 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Expositora 1 · Diapositivas 1–4 · Proyecto ML</title>
-  <link rel="stylesheet" href="assets/estilos.css">
-</head>
-<body>
-  <!-- Diapositivas 1 a 4: edita los bloques <section> de aquí abajo. -->
-<header><span>UNIMET · SEMINARIO MACHINE LEARNING</span><span id="speaker"></span></header>
-<div class="progress" id="progress"></div>
-<main id="deck">
-  <!-- ============ DIAPOSITIVA 01: INICIO ============ -->
-<section class="slide hero" id="diapositiva-01">
- <div class="eyebrow">
-  01 / Problema de aprendizaje
- </div>
- <h1>
-  &iquest;Podemos anticipar
-  <br/>
-  la
-  <span class="accent">
-   pr&oacute;xima compra????
-  </span>
- </h1>
- <p>
-  Predicci&oacute;n de recompra mensual &middot; Online Retail II
- </p>
- <div class="flow">
-  <div class="step">
-   Transacciones
-   <br/>
-   <small>
-    Producto &middot; fecha &middot; cantidad &middot; precio &middot; cliente
-   </small>
-  </div>
-  <div class="step">
-   Historial reciente
-   <br/>
-   <small>
-    Construcci&oacute;n de caracter&iacute;sticas
-   </small>
-  </div>
-  <div class="step">
-   &iquest;Recompra?
-   <br/>
-   <span class="accent">
-    0 / 1
-   </span>
-  </div>
- </div>
- <p class="source">
-  Proyecto final &middot; Universidad Metropolitana
- </p>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Expositora 1 · Datos y problema · Proyecto ML</title><link rel="stylesheet" href="assets/estilos.css"><style>
+:root{--teal:#35d6ba;--blue:#8aa9dc;--amber:#f3b75d;--ink:#eef4fa;--muted:#aabbd0;--panel:#132238;--line:#2a4059}
+body{font-size:clamp(15px,1.55vw,24px);background:radial-gradient(ellipse at 86% 12%,#142a3e 0,transparent 48%),#0b1425}
+main{padding:clamp(18px,3.8vh,38px) 5vw;display:flex;flex-direction:column}.slide.active{min-height:100%;gap:clamp(10px,1.7vh,18px);animation:enter .22s ease-out}.slide{width:min(100%,1500px);margin:0 auto} @keyframes enter{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:none}} @media(prefers-reduced-motion:reduce){.slide.active{animation:none}}
+h1{font-size:clamp(34px,4.35vw,76px);margin:0;max-width:1250px}h1 em,h2 em{font-style:normal;color:var(--teal)}.subtitle{color:var(--muted);font-size:clamp(15px,1.65vw,26px);margin:0 0 .4vh}.eyebrow{display:flex;align-items:center;gap:12px;font-weight:650;font-size:clamp(11px,1vw,15px)}.eyebrow i{width:26px;height:2px;background:var(--teal)}.panel{gap:clamp(8px,1.5vh,16px);padding:clamp(16px,2.1vw,32px);border-radius:16px;background:linear-gradient(145deg,#172940,#132238);box-shadow:0 8px 26px #0002;min-height:0}.grid{gap:clamp(12px,1.6vw,24px);flex:1;align-items:stretch}.mini{font-size:clamp(10px,1vw,15px);font-weight:700;letter-spacing:.11em;color:var(--muted)}.giant{font-size:clamp(38px,6.1vw,100px);font-weight:780;line-height:1;letter-spacing:-.05em;color:var(--teal);font-variant-numeric:tabular-nums}.call{font-size:clamp(15px,1.55vw,24px);padding:12px 17px;display:flex;align-items:center;gap:12px;background:#142b36}.call b{font-size:11px;letter-spacing:.10em;color:var(--teal);white-space:nowrap}.source{font-size:11px;line-height:1.2;margin-top:0;display:flex;justify-content:space-between;gap:10px}.hero-layout{display:grid;grid-template-columns:1fr 60px 1fr;align-items:stretch;flex:1;gap:15px}.flowarrow{align-self:center;text-align:center;color:var(--teal);font-size:54px}.customer,.future{text-align:center}.future{border-color:#34766c;align-items:center}.question{font-size:clamp(70px,11vw,160px);font-weight:800;line-height:.95;color:var(--teal);text-shadow:0 0 42px #35d6ba28}.binary{display:flex;gap:12px}.binary span{padding:8px 22px;border:1px solid var(--line);border-radius:8px;background:#20364d}.receipt{background:#0d192b;border:1px solid #3c566e;border-radius:12px;padding:16px;text-align:left;width:100%;max-width:540px;margin:auto}.receipt>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #36536e}.receipt>div:last-child{border:0}.receipt-top{font-size:.75em;color:var(--blue);font-weight:750}.receipt b{color:var(--teal)}.period{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85em;margin-top:16px}.period i{flex:1;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:4px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.fieldgrid>div{padding:8px 12px;border:1px solid #36536e;border-radius:8px;display:flex;flex-direction:column;background:#101d30}.fieldgrid b{font-size:.9em}.fieldgrid small{font-size:.72em}.barrow>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;align-items:baseline}.barrow b{color:var(--ink);font-size:1.15em;white-space:nowrap}.track,.splitbar{height:clamp(13px,3vh,28px);background:#263b50;border-radius:5px;overflow:hidden}.track i,.splitbar i{display:block;height:100%;background:var(--teal);border-radius:4px}.track i.blue{background:var(--blue)}.checks>div{display:flex;flex-direction:column;border-bottom:1px solid var(--line);padding-bottom:8px;gap:2px}.checks>div:last-child{border:0;padding:0}.checks b{color:var(--teal);font-size:1.15em}.checks b.warn{color:var(--amber)}.checks span{font-size:.83em;color:var(--muted)}.mini-result,.labelresult{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#101d30;border-radius:10px;padding:12px;text-align:center}.mini-result b,.labelresult b{color:var(--teal)}.funnel>div{display:flex;align-items:baseline;gap:15px;justify-content:space-between}.funnel strong{font-size:clamp(28px,4.1vw,68px);line-height:1.1;letter-spacing:-.04em}.funnel i{font-style:normal;color:var(--muted);text-align:center;line-height:1}.legend{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.75em}.tabs button{font-size:clamp(12px,1.1vw,17px)}.dayrow{display:flex;flex-direction:column;gap:7px;margin:12px 0}.dayhead{display:flex;justify-content:space-between;font-size:.9em}.dayhead b{color:var(--teal)}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{background:#20364d;border-radius:6px;min-height:72px;padding:4px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:3px}.day span{font-size:.62em;color:var(--muted)}.ticket{display:block;width:60%;height:8px;border-radius:2px;background:var(--blue)}.calendar.days .ticket{background:var(--teal)}.matrixlabels{display:flex;justify-content:space-between;font-size:.74em;color:var(--muted)}.matrix{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;max-width:650px}.matrix i{height:clamp(5px,1.35vh,13px);background:#293f55;border-radius:2px}.matrix i.hit{background:var(--teal)}.dot{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px;background:#293f55}.dot.filled{background:var(--teal)}.featuregrid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:15px;flex:1}.featuregrid .panel{justify-content:flex-start}.feature{display:flex;align-items:center;gap:11px;min-height:40px}.feature>b{background:#203c4a;color:var(--teal);border:1px solid #345d65;border-radius:8px;min-width:36px;padding:6px;text-align:center}.feature span{display:flex;flex-direction:column;font-weight:650;font-size:.93em}.feature small{font-size:.72em;font-weight:400}.monthgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.monthgrid>div{padding:18px 5px;text-align:center;border-radius:9px;background:#23465a;display:flex;flex-direction:column;gap:8px;font-size:.9em}.monthgrid .target{background:#245c55;border:1px solid var(--teal)}.monthgrid small,.monthgrid span{font-size:.77em}.labelresult strong{color:var(--teal);font-size:1.3em}.twostats{display:grid;grid-template-columns:1fr 1fr;gap:15px;border-top:1px solid var(--line);padding-top:15px}.twostats div{display:flex;flex-direction:column}.twostats b{font-size:1.55em;color:var(--blue)}.notes{white-space:pre-wrap} .notes strong{color:var(--teal)}
+@media(max-width:850px){.hero-layout{grid-template-columns:1fr 30px 1fr}.flowarrow{font-size:30px}.featuregrid{gap:8px}.featuregrid .panel{padding:10px}.call b{display:none}.checks span{font-size:.9em}} @media(max-width:700px){.hero-layout,.featuregrid{grid-template-columns:1fr}.flowarrow{transform:rotate(90deg);height:30px}.slide.active{min-height:auto}.grid{flex:initial}.source{margin-bottom:10px}.call{font-size:15px}.fieldgrid{grid-template-columns:1fr 1fr}.featuregrid .panel{padding:15px}.hero-layout .panel{min-height:180px}.giant{font-size:48px}} @media print{main{display:block}.slide{animation:none;min-height:90vh}.source{margin-top:auto}}
+</style></head>
+<body><header><span>UNIMET · SEMINARIO MACHINE LEARNING</span><span>EXPOSITORA 1 · DATOS Y PROBLEMA</span></header><div class="progress" id="progress"></div><main id="deck">
+<section class="slide" id="expo1-01" data-seconds="25">
+  <div class="eyebrow"><i></i> 01 / El problema</div>
+  <h1>¿Quién volverá a <em>comprar?</em></h1>
+  <p class="subtitle">Imagina que diriges el equipo comercial de una tienda online.</p>
+  <div class="hero-layout"><div class="panel customer"><div class="mini">LO QUE SABEMOS</div><div class="receipt"><div class="receipt-top">HISTORIAL DE COMPRA <span>✓</span></div><div><span>Producto</span><b>✓</b></div><div><span>Fecha y cantidad</span><b>✓</b></div><div><span>Precio y cliente</span><b>✓</b></div></div><p>Transacciones anteriores</p></div><div class="flowarrow">→</div><div class="panel future"><div class="mini">LO QUE QUEREMOS SABER</div><div class="question">?</div><h2>¿Comprará el próximo mes?</h2><div class="binary"><span>1 · Sí</span><span>0 · No</span></div></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>Anticipar la recompra de clientes activos para priorizar oportunidades comerciales.</span></div>
+  <div class="source"><span>Informe final · El problema</span><span>EXPOSITORA 1 · 01/11</span></div>
 </section>
 
-  <!-- ============ DIAPOSITIVA 01: FIN ============== -->
-  <!-- ============ DIAPOSITIVA 02: INICIO ============ -->
-<section class="slide" id="diapositiva-02">
- <div class="eyebrow">
-  02 / Calidad de datos
- </div>
- <h1>
-  Muchos datos &ne; datos listos
- </h1>
- <div class="grid">
-  <div class="panel">
-   <div class="big">
-    1.067.371
-   </div>
-   <p>
-    Registros originales
-   </p>
-   <div class="chart short" id="clean">
-   </div>
-  </div>
-  <div class="panel">
-   <div class="metric">
-    22.523
-   </div>
-   <small>
-    Registros de solapamiento entre hojas
-   </small>
-   <div class="metric warn">
-    22,52 %
-   </div>
-   <small>
-    Sin identificador de cliente tras consolidar
-   </small>
-   <hr style="width:100%;border:0;border-top:1px solid #36536e"/>
-   <div class="metric accent">
-    36.595 facturas
-   </div>
-   <p>
-    5.852 clientes &middot; 788.128 l&iacute;neas v&aacute;lidas
-   </p>
-  </div>
- </div>
- <div class="call">
-  La unidad de an&aacute;lisis ser&aacute; el cliente, no la l&iacute;nea de producto.
- </div>
- <div class="source">
-  EDA &middot; limpieza y construcci&oacute;n de tablas
- </div>
+<section class="slide" id="expo1-02" data-seconds="22">
+  <div class="eyebrow"><i></i> 02 / Los datos</div>
+  <h1>Más de un millón de <em>registros.</em></h1>
+  <p class="subtitle">Online Retail II · Empresa británica de comercio minorista y mayorista.</p>
+  <div class="grid data-layout"><div class="panel"><div class="mini">BASE ORIGINAL · UCI</div><div class="giant">1.067.371</div><h2>líneas de producto</h2><div class="period"><span>Dic. 2009</span><i></i><span>Dic. 2011</span></div><small>Del 1/12/2009 al 9/12/2011</small></div><div class="panel"><div class="mini">8 VARIABLES ORIGINALES</div><div class="fieldgrid"><div><b>Invoice</b><small>Factura</small></div><div><b>StockCode</b><small>Código de producto</small></div><div><b>Description</b><small>Descripción</small></div><div><b>Quantity</b><small>Cantidad</small></div><div><b>InvoiceDate</b><small>Fecha</small></div><div><b>Price</b><small>Precio unitario</small></div><div><b>Customer ID</b><small>Cliente</small></div><div><b>Country</b><small>País</small></div></div></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>Cada fila describe un producto dentro de una factura, no necesariamente una compra distinta.</span></div>
+  <div class="source"><span>Informe final · Fuente y descripción; EDA · base original</span><span>EXPOSITORA 1 · 02/11</span></div>
 </section>
 
-  <!-- ============ DIAPOSITIVA 02: FIN ============== -->
-  <!-- ============ DIAPOSITIVA 03: INICIO ============ -->
-<section class="slide" id="diapositiva-03">
- <div class="eyebrow">
-  03 / EDA &rarr; caracter&iacute;sticas
- </div>
- <h1>
-  Los clientes compran de maneras distintas
- </h1>
- <div class="grid three">
-  <div class="panel">
-   <h2>
-    Gasto
-   </h2>
-   <div class="chart short" id="spend">
-   </div>
-   <p class="accent">
-    &rarr; Transformaci&oacute;n logar&iacute;tmica
-   </p>
-  </div>
-  <div class="panel">
-   <div class="big">
-    12,09 %
-   </div>
-   <p>
-    Transiciones entre facturas el mismo d&iacute;a
-   </p>
-   <p class="accent">
-    &rarr; D&iacute;as distintos de compra
-   </p>
-  </div>
-  <div class="panel">
-   <div class="big">
-    4.621
-   </div>
-   <p>
-    Referencias de productos
-   </p>
-   <small>
-    98,22 % de dispersi&oacute;n cliente-producto
-   </small>
-   <p class="accent">
-    &rarr; Productos distintos
-   </p>
-  </div>
- </div>
- <div class="call compact">
-  RFM + d&iacute;as de compra, ticket promedio, productos distintos, unidades, devoluciones y trimestre = 9 predictores.
- </div>
- <div class="source">
-  EDA &middot; clientes, tiempos entre compras y productos
- </div>
+<section class="slide" id="expo1-03" data-seconds="35">
+  <div class="eyebrow"><i></i> 03 / Calidad de datos</div>
+  <h1>Muchos datos ≠ <em>datos listos.</em></h1>
+  <p class="subtitle">Antes de aprender, había que reconstruir historiales confiables.</p>
+  <div class="grid clean-layout"><div class="panel"><div class="mini">DE LA BASE ORIGINAL A LAS COMPRAS VÁLIDAS</div><div class="barrow"><div><span>Originales</span><b>1.067.371</b></div><div class="track"><i class="blue" style="width:100%"></i></div></div><div class="barrow"><div><span>Sin solapamiento</span><b>1.044.848</b></div><div class="track"><i class="blue" style="width:97.89%"></i></div></div><div class="barrow"><div><span>Líneas comerciales válidas</span><b>788.128</b></div><div class="track"><i class="teal" style="width:73.84%"></i></div></div><small>Longitud relativa al total original.</small></div><div class="panel checks"><div><b>−22.523</b><span>Filas de 8 días solapados entre hojas.</span></div><div><b class="warn">22,52 %</b><span>Sin Customer ID tras consolidar: no podemos reconstruir su historial.</span></div><div><b>11.812</b><span>Copias exactas internas conservadas: no era inequívoco que fueran errores.</span></div><div><b>Compras válidas</b><span>Cliente y código presentes, cantidad y precio positivos; sin cancelaciones ni códigos no comerciales.</span></div></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>No se eliminaron datos automáticamente: cada filtro responde a la pregunta de investigación.</span></div>
+  <div class="source"><span>Informe final · Preprocesamiento y limpieza</span><span>EXPOSITORA 1 · 03/11</span></div>
 </section>
 
-  <!-- ============ DIAPOSITIVA 03: FIN ============== -->
-  <!-- ============ DIAPOSITIVA 04: INICIO ============ -->
-<section class="slide" id="diapositiva-04">
- <div class="eyebrow">
-  04 / Formulaci&oacute;n temporal
- </div>
- <h1>
-  &iquest;Cu&aacute;nto pasado necesitamos?
- </h1>
- <div class="grid">
-  <div class="panel">
-   <div class="metric accent">
-    28 d&iacute;as
-   </div>
-   <p>
-    Mediana entre d&iacute;as de compra
-   </p>
-   <div class="chart short" id="gaps">
-   </div>
-   <small>
-    Comprobaci&oacute;n posterior restringida a entrenamiento.
-   </small>
-  </div>
-  <div class="panel">
-   <h2>
-    Una observaci&oacute;n cliente-mes
-   </h2>
-   <div class="timeline">
-    <div style="flex:1">
-     Mes t&minus;2
-     <br/>
-     Historial
-    </div>
-    <div style="flex:1">
-     Mes t&minus;1
-     <br/>
-     Historial
-    </div>
-    <div style="flex:1;background:#245c55">
-     Mes t
-     <br/>
-     Etiqueta
-    </div>
-   </div>
-   <p>
-    Elegible: al menos una compra v&aacute;lida en el historial.
-   </p>
-   <p>
-    Y = 1 si compra en el mes objetivo; 0 si no.
-   </p>
-   <div class="metric accent">
-    35.803 observaciones
-   </div>
-  </div>
- </div>
- <div class="source">
-  EDA &middot; tiempos entre compras y construcci&oacute;n de cohortes
- </div>
+<section class="slide" id="expo1-04" data-seconds="23">
+  <div class="eyebrow"><i></i> 04 / Unidad de análisis</div>
+  <h1>Una factura puede contener <em>muchos productos.</em></h1>
+  <p class="subtitle">Contar filas no equivale a contar compras.</p>
+  <div class="grid invoice-layout"><div class="panel"><div class="mini">EJEMPLO ILUSTRATIVO</div><div class="receipt"><div class="receipt-top">FACTURA A <span>Cliente X</span></div><div><span>Producto A</span><b>2 uds.</b></div><div><span>Producto B</span><b>5 uds.</b></div><div><span>Producto C</span><b>1 ud.</b></div></div><div class="mini-result"><span>3 líneas</span><b>→</b><span>1 factura</span></div></div><div class="panel funnel"><div><strong>788.128</strong><span>Líneas válidas</span></div><i>↓</i><div><strong>36.595</strong><span>Facturas</span></div><i>↓</i><div><strong class="accent">5.852</strong><span>Clientes identificados</span></div></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>Agrupamos por Invoice y Customer ID para medir la frecuencia real de compra.</span></div>
+  <div class="source"><span>Informe final · Limpieza y agregación</span><span>EXPOSITORA 1 · 04/11</span></div>
 </section>
 
-  <!-- ============ DIAPOSITIVA 04: FIN ============== -->
-</main>
-<aside class="notes" hidden="" id="notes"></aside>
-<footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer>
-<!-- No modificar plotly.min.js: es la biblioteca que dibuja las gráficas. -->
-<script src="assets/plotly.min.js"></script>
-<script src="assets/datos.js"></script>
-<script src="assets/notas.js"></script>
-<script>
-  // Solo configura qué cuatro diapositivas pertenecen a esta expositora.
-  window.ML_EXPOSITORA = { offset: 0, label: "EXPOSITORA 1 · DATOS Y PROBLEMA" };
-</script>
-<script src="assets/graficas.js"></script>
-<script src="assets/navegacion.js"></script>
-</body>
-</html>
+<section class="slide" id="expo1-05" data-seconds="30">
+  <div class="eyebrow"><i></i> 05 / EDA · Gasto</div>
+  <h1>No existe un único <em>cliente típico.</em></h1>
+  <p class="subtitle">El gasto bruto acumulado por cliente es muy desigual.</p>
+  <div class="grid"><div class="panel"><div class="mini">GASTO POR CLIENTE · PERÍODO COMPLETO</div><div class="barrow"><div><span>Mediana</span><b>£860,26</b></div><div class="track"><i class="teal" style="width:29.399240635241767%"></i></div></div><div class="barrow"><div><span>Media</span><b>£2.926,13</b></div><div class="track"><i class="blue" style="width:100%"></i></div></div><small>La media es aproximadamente 3,4 veces la mediana.</small></div><div class="panel"><div class="mini">OTRA SEÑAL DE HETEROGENEIDAD</div><div class="giant">72,35 %</div><p>de los clientes registraron al menos dos facturas válidas.</p><div class="splitbar"><i style="width:72.35%"></i></div><div class="legend"><span>≥ 2 facturas</span><span>1 factura</span></div></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>RFM + ticket y unidades; conservar extremos plausibles y considerar logaritmos.</span></div>
+  <div class="source"><span>Informe final · Análisis exploratorio; EDA · clientes</span><span>EXPOSITORA 1 · 05/11</span></div>
+</section>
+
+<section class="slide" id="expo1-06" data-seconds="30">
+  <div class="eyebrow"><i></i> 06 / EDA · Frecuencia</div>
+  <h1>¿Cuatro facturas significan <em>el mismo hábito?</em></h1>
+  <p class="subtitle">Dos clientes, cuatro facturas cada uno. ¿Son igual de activos?</p>
+  <div class="grid days-layout"><div class="panel"><div class="tabs"><button type="button" class="active" data-mode="invoice">Contar facturas</button><button type="button" data-mode="days">Contar días</button></div><div id="daydemo"></div><small>Ejemplo ilustrativo · calendario de 7 días</small></div><div class="panel"><div class="giant">12,09 %</div><p>de las transiciones entre facturas consecutivas ocurrió en el mismo día calendario.</p><div class="mini">LA PREGUNTA CAMBIA</div><h2>¿Cuántas veces? <br><em>¿En cuántos días?</em></h2></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>Añadimos días distintos de compra como complemento de la frecuencia de facturas.</span></div>
+  <div class="source"><span>Informe final · Análisis exploratorio</span><span>EXPOSITORA 1 · 06/11</span></div>
+</section>
+
+<section class="slide" id="expo1-07" data-seconds="24">
+  <div class="eyebrow"><i></i> 07 / EDA · Catálogo</div>
+  <h1>4.621 productos.<br>¿También <em>4.621 variables?</em></h1>
+  <p class="subtitle">La matriz cliente-producto es extremadamente dispersa.</p>
+  <div class="grid catalog-layout"><div class="panel"><div class="mini">MATRIZ CLIENTE × PRODUCTO</div><div class="matrixlabels"><span>5.852 clientes ↓</span><span>4.621 referencias →</span></div><div class="matrix" id="sparsematrix" aria-label="Esquema de matriz dispersa"></div><div class="legend"><span><i class="dot empty"></i>Sin compra</span><span><i class="dot filled"></i>Con compra</span></div><small>Esquema ilustrativo, no matriz real.</small></div><div class="panel"><div class="giant">98,22 %</div><p>de combinaciones cliente-producto sin interacción.</p><div class="mini-result"><span>4.621 posibles indicadores</span><b>→</b><span class="accent">1 conteo de diversidad</span></div></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>Representamos la amplitud del surtido mediante el número de productos distintos adquiridos.</span></div>
+  <div class="source"><span>Informe final · Análisis exploratorio; notebook · dispersión cliente-producto</span><span>EXPOSITORA 1 · 07/11</span></div>
+</section>
+
+<section class="slide" id="expo1-08" data-seconds="25">
+  <div class="eyebrow"><i></i> 08 / EDA · Devoluciones</div>
+  <h1>Una devolución no cuenta <em>toda la historia.</em></h1>
+  <p class="subtitle">¿Los clientes que devuelven también compran repetidamente?</p>
+  <div class="grid"><div class="panel"><div class="mini">CLIENTES CON ≥ 2 COMPRAS · PERÍODO COMPLETO</div><div class="barrow"><div><span>Con devoluciones</span><b>91,41 %</b></div><div class="track"><i class="teal" style="width:91.41%"></i></div></div><div class="barrow"><div><span>Sin devoluciones</span><b>58,89 %</b></div><div class="track"><i class="blue" style="width:58.89%"></i></div></div><small>Proporciones descriptivas por grupo de clientes.</small></div><div class="panel"><div class="mini">LO QUE SÍ PODEMOS DECIR</div><h2>Hay una asociación.</h2><p>Los compradores más activos también tienen más oportunidades de devolver.</p><div class="mini-result"><span>Devolución histórica</span><b>→</b><span class="accent">Indicador 0 / 1</span></div></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>Conservamos las devoluciones por separado: asociación no implica causalidad.</span></div>
+  <div class="source"><span>Informe final · Preprocesamiento y EDA</span><span>EXPOSITORA 1 · 08/11</span></div>
+</section>
+
+<section class="slide" id="expo1-09" data-seconds="23">
+  <div class="eyebrow"><i></i> 09 / EDA → Características</div>
+  <h1>De los hallazgos a <em>9 predictores.</em></h1>
+  <p class="subtitle">Cada variable candidata representa una dimensión del comportamiento.</p>
+  <div class="featuregrid"><div class="panel"><div class="mini">RFM · COMPORTAMIENTO</div><div class="feature"><b>R</b><span>Recencia<small>Días desde última compra</small></span></div><div class="feature"><b>F</b><span>Frecuencia<small>Facturas válidas</small></span></div><div class="feature"><b>M</b><span>Gasto<small>Importe bruto</small></span></div></div><div class="panel"><div class="mini">INTENSIDAD Y DIVERSIDAD</div><div class="feature"><b>D</b><span>Días de compra</span></div><div class="feature"><b>T</b><span>Ticket promedio</span></div><div class="feature"><b>U</b><span>Unidades compradas</span></div><div class="feature"><b>V</b><span>Productos distintos</span></div></div><div class="panel"><div class="mini">OTRAS SEÑALES</div><div class="feature"><b>A</b><span>Devolución<small>Indicador histórico</small></span></div><div class="feature"><b>Q</b><span>Trimestre<small>Del mes objetivo</small></span></div><small>El aporte predictivo se evalúa después.</small></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>Hipótesis de trabajo: estas características podrían ayudar a anticipar la recompra.</span></div>
+  <div class="source"><span>Informe final · Espacio de entrada; notebook · construcción de variables</span><span>EXPOSITORA 1 · 09/11</span></div>
+</section>
+
+<section class="slide" id="expo1-10" data-seconds="34">
+  <div class="eyebrow"><i></i> 10 / Diseño temporal</div>
+  <h1>¿Cuánto pasado necesitamos <em>para mirar al futuro?</em></h1>
+  <p class="subtitle">Intervalos entre días distintos de compra · comprobación posterior en entrenamiento.</p>
+  <div class="grid"><div class="panel"><div class="mini">PROPORCIÓN ACUMULADA DE INTERVALOS</div><div class="metric accent">28 días</div><small>Mediana</small><div class="barrow"><div><span>Hasta 30 días</span><b>52,23 %</b></div><div class="track"><i class="blue" style="width:52.23%"></i></div></div><div class="barrow"><div><span>Hasta 60 días</span><b>75,06 %</b></div><div class="track"><i class="teal" style="width:75.06%"></i></div></div></div><div class="panel"><div class="mini">DISEÑO ELEGIDO</div><div class="monthgrid"><div><b>Mes −2</b><small>Historial</small></div><div><b>Mes −1</b><small>Historial</small></div><div class="target"><b>Mes 0</b><small>Predicción</small></div></div><h2>2 meses → 1 mes</h2><p>Capturar actividad reciente y anticipar la recompra mensual.</p><small class="warn">Respaldo descriptivo, no prueba de optimalidad.</small></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>La elección inicial usó el EDA completo; la comprobación en entrenamiento no elimina esa limitación.</span></div>
+  <div class="source"><span>Informe final · Justificación del diseño temporal; anexo 1</span><span>EXPOSITORA 1 · 10/11</span></div>
+</section>
+
+<section class="slide" id="expo1-11" data-seconds="29">
+  <div class="eyebrow"><i></i> 11 / Base de aprendizaje</div>
+  <h1>Del historial al <em>problema de aprendizaje.</em></h1>
+  <p class="subtitle">Cada observación corresponde a un cliente y una fecha de corte.</p>
+  <div class="grid final-layout"><div class="panel"><div class="mini">EJEMPLO ILUSTRATIVO · CORTE 1 DE MARZO</div><div class="monthgrid examplemonths"><div><b>Enero</b><span>Compra ✓</span></div><div><b>Febrero</b><span>Compra ✓</span></div><div class="target"><b>Marzo</b><span id="futurelabel">Compra ✓</span></div></div><div class="tabs"><button type="button" class="active" data-target="1">Si recompra</button><button type="button" data-target="0">Si no recompra</button></div><div class="labelresult"><span>9 predictores (X)</span><b>→</b><strong id="targetvalue">Y = 1</strong></div><small>Elegible si tiene ≥ 1 compra válida en enero–febrero. Sin información futura en X.</small></div><div class="panel"><div class="giant">35.803</div><h2>observaciones cliente-mes</h2><div class="twostats"><div><b>22</b><small>Cortes mensuales</small></div><div><b>5.633</b><small>Clientes únicos</small></div></div><small>Feb. 2010 – nov. 2011 · dic. 2011 incompleto, excluido como objetivo.</small></div></div>
+  <div class="call"><b>IDEA CLAVE</b><span>Ya podemos formular una clasificación binaria supervisada. ¿Cómo evaluarla sin mezclar pasado y futuro?</span></div>
+  <div class="source"><span>Informe final · Construcción de la base de aprendizaje</span><span>EXPOSITORA 1 · 11/11</span></div>
+</section>
+</main><aside class="notes" hidden id="notes"></aside><footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer><script>
+// Navegación, notas y gráficos exclusivos de la expositora 1.
+const slides=[...document.querySelectorAll('#deck > .slide')];
+const notes=[
+  "25 segundos aprox.\n\nImaginemos que somos el equipo comercial de una tienda online. Sabemos qué compraron nuestros clientes, cuándo y cuánto. Pero no sabemos quién volverá el próximo mes. Queremos estimar esa propensión para orientar los recursos comerciales, no demostrar que una campaña cause nuevas compras.",
+  "22 segundos aprox.\n\nTrabajamos con Online Retail II, una empresa británica de comercio minorista y mayorista. Tenemos más de un millón de líneas transaccionales entre diciembre de 2009 y diciembre de 2011. Cada línea describe un producto de una factura. Esta distinción será fundamental.",
+  "35 segundos aprox.\n\nLas hojas se solapaban ocho días; eliminamos 22.523 filas. Luego, el 22,52 % carecía de identificador. Excluimos esas filas del aprendizaje. Conservamos 11.812 copias internas porque podían representar unidades registradas individualmente. Separamos cancelaciones y códigos administrativos para definir compras comerciales válidas.",
+  "23 segundos aprox.\n\nUna factura puede incluir muchas líneas; si las contáramos como compras, confundiríamos tamaño de cesta con frecuencia. Agrupamos las 788.128 líneas válidas en 36.595 facturas de 5.852 clientes. Ahora podemos estudiar el comportamiento individual.",
+  "30 segundos aprox.\n\nEl promedio de gasto era casi 2.926 libras, pero la mediana apenas 860. Además, el 72,35 % registró dos o más compras. Esto revela perfiles distintos. Queremos recencia, frecuencia y gasto, más ticket y volumen. Conservamos valores extremos plausibles de mayoristas y consideramos logaritmos para reducir asimetrías.",
+  "30 segundos aprox.\n\nDos clientes pueden tener cuatro facturas, pero uno hizo todas el lunes y otro compró durante cuatro días. [Cambiar a Contar días.] El 12,09 % de las transiciones ocurría el mismo día. Por eso incorporamos días distintos de compra para capturar un aspecto diferente de la recurrencia.",
+  "24 segundos aprox.\n\nEl catálogo tenía 4.621 referencias y el 98,22 % de las combinaciones cliente-producto estaba vacío. En lugar de generar miles de variables, resumimos la amplitud de compra con el número de referencias distintas. No es lo mismo diversidad que volumen.",
+  "25 segundos aprox.\n\nNo pudimos vincular de forma inequívoca cada devolución con su compra original. Por eso usamos gasto bruto y un indicador independiente. Observamos que el 91,41 % de los clientes con devoluciones había comprado al menos dos veces, frente al 58,89 % sin devoluciones. Es una asociación, no una causa.",
+  "23 segundos aprox.\n\nResumimos los descubrimientos en nueve predictores: RFM, días, ticket, unidades, productos distintos, devolución y trimestre. Son características candidatas, no una garantía de mejora. La siguiente parte de la exposición evaluará, entre otras cosas, el aporte del trimestre y del conjunto ampliado.",
+  "34 segundos aprox.\n\nEl EDA inicial sugería que muchas compras ocurrían a uno o dos meses. Elegimos dos meses de historial y uno de predicción. Al repetir el análisis solo en entrenamiento, la mediana fue 28 días y el 75,06 % no superó 60 días. Eso respalda descriptivamente la decisión; no afirma que sea óptima ni elimina la consulta inicial del período completo.",
+  "29 segundos aprox.\n\nEn cada corte elegimos clientes con una compra válida en los dos meses anteriores y construimos sus características. Si en el mes objetivo vuelven a comprar, Y vale uno; si no, cero. Repetimos en 22 cortes hasta noviembre de 2011: 35.803 observaciones de 5.633 clientes. Un cliente puede aparecer varias veces. Ahora debemos evaluar el modelo respetando el orden temporal."
+];
+const el=id=>document.getElementById(id);
+let current=0;
+const embedded=window!==window.parent;
+if(embedded)document.documentElement.classList.add('embedded');
+function show(){slides.forEach((s,i)=>s.classList.toggle('active',i===current));el('counter').textContent=`${current+1} / ${slides.length}`;el('progress').style.width=`${(current+1)/slides.length*100}%`;el('prev').disabled=current===0;el('next').disabled=current===slides.length-1;el('notes').textContent=notes[current];el('deck').scrollTop=0;if(embedded)window.parent.postMessage({kind:'ml-state',slide:current+1,local:current,count:slides.length},'*');}
+function go(d){const target=current+d;if(target<0||target>=slides.length){if(embedded)window.parent.postMessage({kind:'ml-boundary',delta:d},'*');return;}current=target;show();}
+function toggleNotes(){el('notes').hidden=!el('notes').hidden;}
+window.addEventListener('message',e=>{if(e.source!==window.parent)return;const m=e.data||{};if(m.kind==='ml-goto'&&Number.isInteger(m.local)){current=Math.max(0,Math.min(slides.length-1,m.local));show();}if(m.kind==='ml-nav'&&Number.isInteger(m.delta))go(m.delta);if(m.kind==='ml-notes')toggleNotes();});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||((e.key===' '||e.key==='Enter')&&e.target.tagName==='BUTTON'))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1);}if(e.key.toLowerCase()==='n')toggleNotes();if(e.key==='Home'){current=0;show();}if(e.key==='End'){current=slides.length-1;show();}});
+function renderDays(mode){const names=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];el('daydemo').innerHTML=[[4,0,0,0,0,0,0],[1,1,1,1,0,0,0]].map((a,i)=>`<div class="dayrow"><div class="dayhead"><span>Cliente ${i?'B':'A'}</span><b>${mode==='invoice'?'4 facturas':i?'4 días':'1 día'}</b></div><div class="calendar ${mode==='days'?'days':''}">${a.map((n,j)=>`<div class="day"><span>${names[j]}</span>${'<i class="ticket"></i>'.repeat(mode==='days'?Math.min(n,1):n)}</div>`).join('')}</div></div>`).join('');}
+function setActive(button,selector){document.querySelectorAll(selector).forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setActive(b,'[data-mode]');renderDays(b.dataset.mode);}));renderDays('invoice');setActive(document.querySelector('[data-mode="invoice"]'),'[data-mode]');
+// 9 de 500 celdas resaltadas, aproximadamente 1,8 %; patrón ilustrativo.
+const hits=new Set([12,58,103,179,232,289,341,412,477]);el('sparsematrix').innerHTML=Array.from({length:500},(_,i)=>`<i class="${hits.has(i)?'hit':''}"></i>`).join('');
+document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>{setActive(b,'[data-target]');el('targetvalue').textContent='Y = '+b.dataset.target;el('futurelabel').textContent=b.dataset.target==='1'?'Compra ✓':'No compra';}));setActive(document.querySelector('[data-target="1"]'),'[data-target]');show();
+</script></body></html>
