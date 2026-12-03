@@ -3,108 +3,664 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Expositora 3 · Diapositivas 9–12 · Proyecto ML</title>
+  <title>Expositora 3 · Resultados y Conclusiones · Proyecto ML</title>
   <link rel="stylesheet" href="assets/estilos.css">
 
 <style>
-/* Estilos exclusivos de la despedida */
+  /* ===== Estilo unificado con Expositora 1 y 2 ===== */
+  .slide {
+    gap: clamp(9px, 1.4vh, 16px);
+  }
 
-/* ===== Diapositiva final ===== */
+  .slide .source {
+    display: none;
+  }
 
-#diapositiva-13 {
-    gap: clamp(14px, 2vh, 24px);
-}
-
-#diapositiva-13 .eyebrow {
+  .slide .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     color: #35d6ba;
+    font-weight: 700;
     letter-spacing: .12em;
-}
+    font-size: clamp(12px, 1vw, 15px);
+    text-transform: uppercase;
+  }
 
-#diapositiva-13 .thanks-layout {
+  .slide .eyebrow i {
+    display: block;
+    width: 34px;
+    height: 2px;
+    background: #35d6ba;
+  }
+
+  .slide h1 {
+    font-size: clamp(30px, 3.4vw, 54px);
+    margin: 0;
+    line-height: 1.08;
+  }
+
+  .slide .panel {
+    padding: clamp(14px, 1.6vw, 22px);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #172940, #132238);
+    border: 1px solid #2a4059;
+    box-shadow: 0 8px 24px #0002;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .slide .panel h2 {
+    margin: 0 0 8px;
+    font-size: clamp(17px, 1.5vw, 23px);
+  }
+
+  /* Cintillo de contexto de datos */
+  .e3-context-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #101d30;
+    border: 1px solid #2a4059;
+    border-radius: 11px;
+    padding: 9px 16px;
+    font-size: clamp(13px, 1.1vw, 16px);
+    color: #aabbd0;
+  }
+
+  .e3-context-bar b {
+    color: #35d6ba;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .e3-context-pill {
+    background: #143136;
+    border: 1px solid #35d6ba;
+    color: #35d6ba;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .e3-banner {
+    background: #173345;
+    border-left: 3px solid #35d6ba;
+    border-radius: 9px;
+    padding: 11px 16px;
+    font-size: clamp(13.5px, 1.1vw, 16px);
+    line-height: 1.38;
+    color: #eef4fa;
+  }
+
+  .e3-banner b {
+    color: #35d6ba;
+  }
+
+  .e3-banner.warn {
+    background: #242126;
+    border-left-color: #f3b75d;
+  }
+
+  .e3-banner.warn b {
+    color: #f3b75d;
+  }
+
+  /* ===== LÁMINA 1: Desempeño ===== */
+  #diapositiva-09 .grid {
+    grid-template-columns: 1.34fr .66fr;
+    gap: 16px;
+  }
+
+  #chart-global {
+    width: 100%;
+    height: clamp(255px, 35vh, 365px);
+  }
+
+  .e3-side-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .e3-stat-card {
+    background: #101d30;
+    border: 1px solid #2a4059;
+    border-radius: 13px;
+    padding: 14px 16px;
+  }
+
+  .e3-stat-card.teal {
+    border-color: #35d6ba;
+    background: #143136;
+  }
+
+  .e3-stat-card.amber {
+    border-color: #6a4e32;
+    background: #1f1e24;
+  }
+
+  .e3-stat-card .tag {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #35d6ba;
+    margin-bottom: 4px;
+  }
+
+  .e3-stat-card.amber .tag {
+    color: #f3b75d;
+  }
+
+  .e3-stat-card strong {
+    display: block;
+    font-size: clamp(21px, 2vw, 30px);
+    color: #eef4fa;
+    line-height: 1.15;
+    margin-bottom: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .e3-stat-card p {
+    margin: 0;
+    font-size: clamp(13px, 1.05vw, 15.5px);
+    color: #aabbd0;
+    line-height: 1.35;
+  }
+
+  /* ===== LÁMINA 2: Comportamiento mensual + Tabla ===== */
+  #view-monthly {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 16px;
+    flex: 1;
+  }
+
+  #diapositiva-09-mes #test {
+    width: 100%;
+    height: clamp(255px, 35vh, 365px);
+  }
+
+  .e3-month-card {
+    background: #101d30;
+    border: 1px solid #2a4059;
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .e3-month-card.peak {
+    border-color: #35d6ba;
+    background: #143136;
+  }
+
+  .e3-month-card.dip {
+    border-color: #6a4e32;
+  }
+
+  .e3-month-card b {
+    display: block;
+    font-size: 16px;
+    color: #eef4fa;
+    margin-bottom: 2px;
+  }
+
+  .e3-month-card span {
+    font-size: 13px;
+    color: #aabbd0;
+  }
+
+  .e3-month-badge {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #20364d;
+    color: #35d6ba;
+    white-space: nowrap;
+  }
+
+  .e3-month-card.dip .e3-month-badge {
+    color: #f3b75d;
+  }
+
+  #view-table {
+    display: none;
+    flex: 1;
+  }
+
+  .e3-metrics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .e3-metrics-table th,
+  .e3-metrics-table td {
+    padding: clamp(8px, 1.15vh, 13px) 14px;
+    text-align: center;
+    border-bottom: 1px solid #2a4059;
+    font-size: clamp(13.5px, 1.15vw, 17.5px);
+  }
+
+  .e3-metrics-table th:first-child,
+  .e3-metrics-table td:first-child {
+    text-align: left;
+    font-weight: 650;
+    color: #eef4fa;
+  }
+
+  .e3-metrics-table thead th {
+    color: #aabbd0;
+    font-size: clamp(11.5px, 1vw, 14px);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-bottom: 2px solid #35506a;
+  }
+
+  .e3-metrics-table thead th.rl-col {
+    color: #35d6ba;
+    background: #143136;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .e3-metrics-table td.rl-col {
+    background: rgba(53, 214, 186, 0.08);
+    font-weight: 750;
+    color: #eef4fa;
+  }
+
+  .e3-metrics-table td.rl-win {
+    background: rgba(53, 214, 186, 0.14);
+    font-weight: 800;
+    color: #35d6ba;
+  }
+
+  .e3-metrics-table td.muted-col {
+    color: #8aa0b8;
+  }
+
+  .e3-metrics-table tr.row-highlight td {
+    background-color: rgba(243, 183, 93, 0.09);
+  }
+
+  /* ===== LÁMINA 3: Ambas Matrices de Confusión lado a lado ===== */
+  #diapositiva-09-fp .grid {
+    grid-template-columns: 1.16fr .84fr;
+    gap: 16px;
+  }
+
+  .e3-dual-cm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .e3-cm-card {
+    background: #101d30;
+    border: 1px solid #2a4059;
+    border-radius: 12px;
+    padding: 10px 10px 6px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .e3-cm-card.rl {
+    border-color: #35d6ba;
+  }
+
+  .e3-cm-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #35d6ba;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .e3-cm-card.freq .e3-cm-title {
+    color: #8aa9dc;
+  }
+
+  .e3-cm-plot {
+    width: 100%;
+    height: clamp(210px, 29vh, 300px);
+  }
+
+  .e3-error-box {
+    background: #101d30;
+    border: 1px solid #2a4059;
+    border-radius: 13px;
+    padding: 14px 16px;
+  }
+
+  .e3-error-box.good {
+    border-left: 4px solid #35d6ba;
+  }
+
+  .e3-error-box.bad {
+    border-left: 4px solid #f3b75d;
+  }
+
+  .e3-error-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .e3-error-top span {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #aabbd0;
+  }
+
+  .e3-error-box.good .e3-error-top strong {
+    font-size: clamp(22px, 2.1vw, 32px);
+    color: #35d6ba;
+  }
+
+  .e3-error-box.bad .e3-error-top strong {
+    font-size: clamp(22px, 2.1vw, 32px);
+    color: #f3b75d;
+  }
+
+  .e3-error-box p {
+    margin: 0;
+    font-size: clamp(13px, 1.05vw, 15.5px);
+    color: #eef4fa;
+    line-height: 1.35;
+  }
+
+  /* ===== LÁMINA 4: Top 20 % ===== */
+  #diapositiva-10 .grid {
+    grid-template-columns: 1.1fr .9fr;
+    gap: 16px;
+  }
+
+  #diapositiva-10 #top {
+    width: 100%;
+    height: clamp(215px, 29vh, 295px);
+  }
+
+  #diapositiva-10 #ci {
+    width: 100%;
+    height: clamp(130px, 17vh, 175px);
+  }
+
+  .e3-mini-table {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .e3-mini-table > div {
+    background: #101d30;
+    border: 1px solid #2a4059;
+    border-radius: 10px;
+    padding: 9px;
+    text-align: center;
+  }
+
+  .e3-mini-table > div.best {
+    border-color: #35d6ba;
+    background: #143136;
+  }
+
+  .e3-mini-table span {
+    display: block;
+    font-size: 12px;
+    color: #aabbd0;
+    margin-bottom: 2px;
+  }
+
+  .e3-mini-table b {
+    display: block;
+    font-size: 18px;
+    color: #eef4fa;
+  }
+
+  .e3-mini-table > div.best b {
+    color: #35d6ba;
+  }
+
+  .e3-mini-table small {
+    font-size: 12px;
+    color: #8aa9dc;
+  }
+
+  .e3-hero-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #143136;
+    border: 1px solid #35d6ba;
+    border-radius: 13px;
+    padding: 13px 17px;
+  }
+
+  .e3-hero-stat .big {
+    font-size: clamp(34px, 3.6vw, 52px);
+    font-weight: 800;
+    color: #35d6ba;
+    line-height: 1;
+    margin: 0;
+  }
+
+  /* ===== LÁMINA 5: Confiabilidad ===== */
+  #diapositiva-11 .chart {
+    width: 100%;
+    height: clamp(265px, 37vh, 380px);
+  }
+
+  /* ===== LÁMINA 6: Pregunta de investigación destacada ===== */
+  .e3-rq-hero {
+    background: radial-gradient(circle at 85% 20%, rgba(53, 214, 186, 0.14), transparent 50%),
+                linear-gradient(145deg, #163344, #101f33);
+    border: 1.5px solid #35d6ba;
+    border-radius: 18px;
+    padding: clamp(20px, 2.4vw, 32px);
+    box-shadow: 0 12px 32px #0003;
+  }
+
+  .e3-rq-label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #35d6ba;
+    margin-bottom: 8px;
+  }
+
+  .e3-rq-text {
+    margin: 0;
+    font-size: clamp(21px, 2.35vw, 36px);
+    font-weight: 750;
+    line-height: 1.22;
+    color: #eef4fa;
+    letter-spacing: -.02em;
+  }
+
+  .e3-rq-text em {
+    font-style: normal;
+    color: #35d6ba;
+  }
+
+  #diapositiva-12-rq .grid.three {
+    gap: 16px;
+  }
+
+  .e3-pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .e3-pillar-num {
+    width: fit-content;
+    background: #203c4a;
+    color: #35d6ba;
+    border: 1px solid #345d65;
+    border-radius: 8px;
+    padding: 5px 11px;
+    font-weight: 800;
+    font-size: 15px;
+  }
+
+  .e3-pillar h3 {
+    margin: 0;
+    font-size: clamp(17px, 1.45vw, 22px);
+    color: #eef4fa;
+    line-height: 1.25;
+  }
+
+  .e3-pillar p {
+    margin: 0;
+    font-size: clamp(13.5px, 1.08vw, 16px);
+    color: #aabbd0;
+    line-height: 1.38;
+  }
+
+  /* ===== LÁMINA 7: Conclusiones y recomendaciones (solo puntos en negrita) ===== */
+  #diapositiva-12-lim .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .e3-bold-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+    flex: 1;
+  }
+
+  .e3-bold-item {
+    background: #101d30;
+    border: 1px solid #2a4059;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .e3-bold-item.warn {
+    border-left: 4px solid #f3b75d;
+  }
+
+  .e3-bold-item.next {
+    border-left: 4px solid #35d6ba;
+  }
+
+  .e3-bold-item strong {
+    font-size: clamp(16px, 1.38vw, 21px);
+    color: #eef4fa;
+    line-height: 1.3;
+  }
+
+  /* ===== LÁMINA 8: Despedida ===== */
+  #diapositiva-13 {
+    gap: clamp(14px, 2vh, 24px);
+  }
+
+  #diapositiva-13 .thanks-layout {
     display: grid;
     grid-template-columns: 1.08fr .92fr;
     gap: clamp(18px, 2vw, 28px);
     flex: 1;
     align-items: stretch;
-}
+  }
 
-#diapositiva-13 .thanks-left,
-#diapositiva-13 .thanks-right {
+  #diapositiva-13 .thanks-left,
+  #diapositiva-13 .thanks-right {
     background: linear-gradient(145deg, #172940, #132238);
     border: 1px solid #2a4059;
     border-radius: 18px;
     padding: clamp(24px, 2.4vw, 36px);
     box-shadow: 0 8px 26px #0002;
-}
+  }
 
-#diapositiva-13 .thanks-left {
+  #diapositiva-13 .thanks-left {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: clamp(14px, 2vh, 22px);
-}
+    gap: clamp(16px, 2.4vh, 26px);
+  }
 
-#diapositiva-13 .thanks-label {
-    margin: 0;
-    color: #35d6ba;
-    font-size: clamp(14px, 1.2vw, 22px);
-    font-weight: 650;
-    letter-spacing: .04em;
-}
-
-#diapositiva-13 .thanks-title {
+  #diapositiva-13 .thanks-title {
     margin: 0;
     font-size: clamp(64px, 7vw, 118px);
     line-height: .95;
     letter-spacing: -.05em;
     color: #eef4fa;
-}
+  }
 
-#diapositiva-13 .thanks-rule {
+  #diapositiva-13 .thanks-rule {
     width: 64px;
     height: 3px;
-    padding: auto;
+    background: #35d6ba;
     border-radius: 3px;
-}
+  }
 
-#diapositiva-13 .thanks-info {
+  #diapositiva-13 .thanks-info {
     display: grid;
     gap: 12px;
     margin-top: 4px;
-}
+  }
 
-#diapositiva-13 .thanks-info > div {
-    padding: 14px 16px;
-    border-radius: 12px;
+  #diapositiva-13 .thanks-info > div {
+    padding: 18px 20px;
+    border-radius: 14px;
     background: #101d30;
     border: 1px solid #2a4059;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-}
+    gap: 8px;
+  }
 
-#diapositiva-13 .thanks-info b {
+  #diapositiva-13 .thanks-info b {
     color: #35d6ba;
-    font-size: .9em;
+    font-size: .95em;
     letter-spacing: .08em;
-}
+    text-transform: uppercase;
+  }
 
-#diapositiva-13 .thanks-info span {
+  #diapositiva-13 .thanks-info span {
     color: #eef4fa;
-    font-size: clamp(15px, 1.2vw, 24px);
+    font-size: clamp(17px, 1.4vw, 26px);
+    font-weight: 600;
     line-height: 1.35;
-}
+  }
 
-#diapositiva-13 .thanks-right {
+  #diapositiva-13 .thanks-right {
     display: flex;
     align-items: center;
     justify-content: center;
     background:
-        radial-gradient(circle at 65% 30%, rgba(53,214,186,.08), transparent 45%),
-        linear-gradient(145deg, #17314b, #132238);
-}
+      radial-gradient(circle at 65% 30%, rgba(53,214,186,.08), transparent 45%),
+      linear-gradient(145deg, #17314b, #132238);
+  }
 
-#diapositiva-13 .thanks-question {
+  #diapositiva-13 .thanks-question {
     text-align: center;
     color: #35d6ba;
     font-weight: 800;
@@ -112,254 +668,795 @@
     line-height: .98;
     letter-spacing: -.04em;
     max-width: 90%;
-}
+  }
 
-@media (max-width: 700px) {
+  @media (max-width: 850px) {
+    #diapositiva-09 .grid,
+    #view-monthly,
+    #diapositiva-09-fp .grid,
+    .e3-dual-cm,
+    #diapositiva-10 .grid,
+    #diapositiva-12-lim .grid,
     #diapositiva-13 .thanks-layout {
-        grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
     }
-
-    #diapositiva-13 .thanks-title {
-        font-size: clamp(52px, 13vw, 88px);
-    }
-
-    #diapositiva-13 .thanks-question {
-        font-size: clamp(38px, 10vw, 64px);
-    }
-}
+  }
 </style>
 
 </head>
 <body>
-  <!-- Diapositivas 9 a 12: edita los bloques <section> de aquí abajo. -->
 <header><span>UNIMET · SEMINARIO MACHINE LEARNING</span><span id="speaker"></span></header>
 <div class="progress" id="progress"></div>
 <main id="deck">
-  <!-- ============ DIAPOSITIVA 09: INICIO ============ -->
-<section class="slide" id="diapositiva-09">
- <div class="eyebrow">
-  09 / Evaluaci&oacute;n final
- </div>
- <h1>
-  Mejor discriminaci&oacute;n, m&aacute;s falsos positivos
- </h1>
- <div class="grid">
-  <div class="panel">
-   <div class="tabs">
-    <button class="active" onclick="test('all',this)">
-     M&eacute;tricas
-    </button>
-    <button onclick="test('monthly',this)">
-     AP mensual
-    </button>
-   </div>
-   <div class="chart" id="test">
-   </div>
-  </div>
-  <div class="panel">
-   <h2>
-    Matriz de confusi&oacute;n
-   </h2>
-   <select id="cmselect" onchange="cm()">
-    <option value="0">
-     Regresi&oacute;n log&iacute;stica
-    </option>
-    <option value="1">
-     Regla de frecuencia
-    </option>
-   </select>
-   <div class="chart" id="cm">
-   </div>
-  </div>
- </div>
- <div class="call">
-  5.395 observaciones &middot; septiembre&ndash;noviembre 2011 &middot; Recall 69,07 % vs 50,27 %.
- </div>
- <div class="source">
-  Modelos &middot; resultados de prueba
- </div>
-</section>
 
-  <!-- ============ DIAPOSITIVA 09: FIN ============== -->
-  <!-- ============ DIAPOSITIVA 10: INICIO ============ -->
-<section class="slide" id="diapositiva-10">
- <div class="eyebrow">
-  10 / Aplicaci&oacute;n complementaria
- </div>
- <h1>
-  &iquest;Podemos priorizar clientes?
- </h1>
- <div class="grid">
-  <div class="panel">
-   <h2>
-    Precision@20 %
-   </h2>
-   <div class="chart" id="top">
-   </div>
-  </div>
-  <div class="panel">
-   <div class="big">
-    +2,22 pp
-   </div>
-   <p>
-    IC bootstrap 95 %: 0,19 a 4,62 pp
-   </p>
-   <div class="chart short" id="ci">
-   </div>
-   <small>
-    Seleccionar las puntuaciones m&aacute;s altas no demuestra que una campa&ntilde;a provoque recompras.
-   </small>
-  </div>
- </div>
- <div class="source">
-  Modelos &middot; Precision@20 % y Lift@20 %
- </div>
-</section>
+  <!-- ============ LÁMINA 1 (18): DESEMPEÑO EN PRUEBA ============ -->
+  <section class="slide" id="diapositiva-09">
+    <div class="eyebrow"><i></i> 18 / Evaluación en prueba · Resultados globales</div>
+    <h1>Desempeño en el <span class="accent">conjunto de prueba</span></h1>
 
-  <!-- ============ DIAPOSITIVA 10: FIN ============== -->
-  <!-- ============ DIAPOSITIVA 11: INICIO ============ -->
-<section class="slide" id="diapositiva-11">
- <div class="eyebrow">
-  11 / Confiabilidad y l&iacute;mites
- </div>
- <h1>
-  Un buen promedio puede ocultar errores
- </h1>
- <div class="tabs" id="limtabs">
-  <button class="active" onclick="limits('profile',this)">
-   Perfiles
-  </button>
-  <button onclick="limits('cal',this)">
-   Calibraci&oacute;n
-  </button>
-  <button onclick="limits('importance',this)">
-   Importancia
-  </button>
-  <button onclick="limits('sensitivity',this)">
-   Sensibilidad temporal
-  </button>
- </div>
- <div class="grid">
-  <div class="panel">
-   <div id="limcontrols">
-   </div>
-   <div class="chart" id="limits">
-   </div>
-  </div>
-  <div class="panel" id="limtext">
-  </div>
- </div>
- <div class="source">
-  Modelos &middot; confiabilidad; EDA &middot; sensibilidad posterior (LR y RF, desarrollo)
- </div>
-</section>
+    <div class="e3-context-bar">
+      <span>Evaluación única: <b>5.395 observaciones</b> · septiembre–noviembre 2011</span>
+      <span>Tasa real de recompra: <b>40,82 %</b></span>
+      <span class="e3-context-pill">RL (L2, C = 0,1 · τ* = 0,2734)</span>
+    </div>
 
-  <!-- ============ DIAPOSITIVA 11: FIN ============== -->
-  <!-- ============ DIAPOSITIVA 12: INICIO ============ -->
-<section class="slide" id="diapositiva-12">
- <div class="eyebrow">
-  12 / Conclusiones
- </div>
- <h1>
-  &iquest;Qu&eacute; respondimos realmente?
- </h1>
- <h2 class="accent">
-  S&iacute;, dentro de las condiciones evaluadas.
- </h2>
- <div class="grid three">
-  <div class="panel">
-   <div class="metric">
-    01
-   </div>
-   <p>
-    El EDA orienta decisiones que deben comprobarse.
-   </p>
-  </div>
-  <div class="panel">
-   <div class="metric">
-    02
-   </div>
-   <p>
-    La mejor m&eacute;trica no decide por s&iacute; sola.
-   </p>
-  </div>
-  <div class="panel">
-   <div class="metric">
-    03
-   </div>
-   <p>
-    El rendimiento promedio oculta diferencias por perfil.
-   </p>
-  </div>
- </div>
- <div class="call warn">
-  Prueba no completamente independiente: clientes repetidos, EDA inicial del per&iacute;odo completo y consulta previa de resultados RF. Validar en nuevos per&iacute;odos y estudiar ventanas alternativas.
- </div>
- <div class="source">
-  Online Retail II &middot; elaboraci&oacute;n propia
- </div>
-</section>
+    <div class="grid">
+      <div class="panel">
+        <h2>Comparación de métricas globales (escala 0 a 1)</h2>
+        <div class="chart" id="chart-global"></div>
+      </div>
 
-
-<!-- ============ DIAPOSITIVA FINAL: DESPEDIDA ============== -->
-<section class="slide" id="diapositiva-13">
-
-  <div class="eyebrow">CIERRE · PREGUNTAS</div>
-
-  <div class="thanks-layout">
-
-    <div class="thanks-left">
-      <p class="thanks-label">Proyecto académico · Seminario de Machine Learning</p>
-
-      <h1 class="thanks-title">
-        Muchas gracias
-      </h1>
-
-      <div class="thanks-rule"></div>
-
-      <div class="thanks-info">
-        <div>
-          <b>Proyecto</b>
-          <span>Predicción de recompra a corto plazo en comercio electrónico</span>
+      <div class="e3-side-stack">
+        <div class="e3-stat-card teal">
+          <span class="tag">Ventaja real · Ordenamiento</span>
+          <strong>AP 0,6339 · AUC 0,6820</strong>
+          <p>Supera claramente a la regla de frecuencia (0,5644 y 0,6505) al rankear quién tiene mayor propensión a volver.</p>
         </div>
 
-        <div>
-          <b>Universidad</b>
-          <span>Universidad Metropolitana · Seminario de Machine Learning</span>
+        <div class="e3-stat-card amber">
+          <span class="tag">Por qué el F1 aislado no basta</span>
+          <strong>0,5859 vs. 0,5797</strong>
+          <p>Al subir la tasa real de recompra al 40,82 %, un clasificador trivial que predice «siempre sí» infla artificialmente su F1.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 2 (19): COMPORTAMIENTO MENSUAL + TABLA ============ -->
+  <section class="slide" id="diapositiva-09-mes">
+    <div class="eyebrow"><i></i> 19 / Evaluación en prueba · Detalle temporal y tabla</div>
+    <h1>Comportamiento <span class="accent">mes a mes</span> en prueba</h1>
+
+    <div class="tabs">
+      <button type="button" class="active" id="btn-monthly" onclick="switchTestView('monthly', this)">AP mensual</button>
+      <button type="button" id="btn-table" onclick="switchTestView('table', this)">Tabla de métricas globales</button>
+    </div>
+
+    <!-- Vista 1: Gráfica mensual + 3 tarjetas -->
+    <div id="view-monthly">
+      <div class="panel">
+        <h2>Average Precision por mes · sep–nov 2011</h2>
+        <div class="chart" id="test"></div>
+      </div>
+
+      <div class="e3-side-stack">
+        <div class="e3-month-card">
+          <div>
+            <b>Septiembre 2011</b>
+            <span>Inicio del período de prueba</span>
+          </div>
+          <span class="e3-month-badge">RL > Frecuencia</span>
         </div>
 
-        <div>
-          <b>Equipo</b>
-          <span>Paula Briceño · Valentina Cabrera · Daniela Zambrano</span>
+        <div class="e3-month-card dip">
+          <div>
+            <b>Octubre 2011</b>
+            <span>Ligero descenso por menor actividad</span>
+          </div>
+          <span class="e3-month-badge">RL > Frecuencia</span>
+        </div>
+
+        <div class="e3-month-card peak">
+          <div>
+            <b>Noviembre 2011</b>
+            <span>Repunte estacional de cierre de año</span>
+          </div>
+          <span class="e3-month-badge">RL > Frecuencia</span>
+        </div>
+
+        <div class="e3-banner" style="margin-top:2px;">
+          <b>CONSISTENCIA · </b>
+          La Regresión Logística supera a la regla de frecuencia en los tres meses evaluados.
         </div>
       </div>
     </div>
 
-    <div class="thanks-right">
-      <div class="thanks-question">¿Alguna duda?</div>
+    <!-- Vista 2: Tabla completa de métricas -->
+    <div id="view-table">
+      <div class="panel" style="overflow-x:auto;">
+        <table class="e3-metrics-table">
+          <thead>
+            <tr>
+              <th>Métrica (n = 5.395 · prevalencia 40,82 %)</th>
+              <th class="rl-col">Regresión Logística</th>
+              <th>Regla frecuencia (≥ 2)</th>
+              <th>Siempre 1</th>
+              <th>Siempre 0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Average Precision (AP)</td>
+              <td class="rl-win">0,6339</td>
+              <td>0,5644</td>
+              <td class="muted-col">0,4082</td>
+              <td class="muted-col">0,4082</td>
+            </tr>
+            <tr>
+              <td>ROC-AUC</td>
+              <td class="rl-win">0,6820</td>
+              <td>0,6505</td>
+              <td class="muted-col">0,5000</td>
+              <td class="muted-col">0,5000</td>
+            </tr>
+            <tr class="row-highlight">
+              <td>F1-Score</td>
+              <td class="rl-win">0,5859</td>
+              <td>0,5438</td>
+              <td>0,5797</td>
+              <td class="muted-col">0,0000</td>
+            </tr>
+            <tr>
+              <td>Recall (Sensibilidad)</td>
+              <td class="rl-win">69,07 %</td>
+              <td>50,27 %</td>
+              <td class="muted-col">100,00 %</td>
+              <td class="muted-col">0,00 %</td>
+            </tr>
+            <tr>
+              <td>Precisión</td>
+              <td class="rl-col">50,87 %</td>
+              <td><b>59,23 %</b></td>
+              <td class="muted-col">40,82 %</td>
+              <td class="muted-col">0,00 %</td>
+            </tr>
+            <tr>
+              <td>Exactitud (Accuracy)</td>
+              <td class="rl-col">60,15 %</td>
+              <td><b>65,58 %</b></td>
+              <td class="muted-col">40,82 %</td>
+              <td class="muted-col">59,18 %</td>
+            </tr>
+            <tr>
+              <td>Predichos positivos</td>
+              <td class="rl-col">55,42 %</td>
+              <td>34,64 %</td>
+              <td class="muted-col">100,00 %</td>
+              <td class="muted-col">0,00 %</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 3 (20): AMBAS MATRICES DE CONFUSIÓN ============ -->
+  <section class="slide" id="diapositiva-09-fp">
+    <div class="eyebrow"><i></i> 20 / Evaluación en prueba · Decisión binaria</div>
+    <h1>Más recompras detectadas, <span class="accent">más falsos positivos</span></h1>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Comparación de matrices de confusión</h2>
+        <div class="e3-dual-cm">
+          <div class="e3-cm-card rl">
+            <div class="e3-cm-title">Regresión Logística (τ* = 0,2734)</div>
+            <div class="e3-cm-plot" id="cm-rl"></div>
+          </div>
+          <div class="e3-cm-card freq">
+            <div class="e3-cm-title">Regla de frecuencia (≥ 2)</div>
+            <div class="e3-cm-plot" id="cm-freq"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="e3-side-stack">
+        <div class="e3-error-box good">
+          <div class="e3-error-top">
+            <span>Recompras reales capturadas (VP)</span>
+            <strong>1.521 vs. 1.107</strong>
+          </div>
+          <p>El <b>Recall</b> sube de <b>50,27 %</b> a <b>69,07 %</b>: se rescatan <b>414 compras reales</b> que la regla de frecuencia dejaba escapar.</p>
+        </div>
+
+        <div class="e3-error-box bad">
+          <div class="e3-error-top">
+            <span>Falsas alarmas comerciales (FP)</span>
+            <strong>1.469 vs. 762</strong>
+          </div>
+          <p>Los falsos positivos casi se duplican al clasificar toda la base, reduciendo la <b>Precisión</b> de <b>59,23 %</b> a <b>50,87 %</b>.</p>
+        </div>
+
+        <div class="e3-banner warn">
+          <b>COMPROMISO DE NEGOCIO · </b>
+          Un umbral bajo (0,2734) reduce oportunidades perdidas, pero encarece una campaña masiva si contactar clientes tiene costo.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 4 (21): PRIORIZACIÓN TOP 20 % ============ -->
+  <section class="slide" id="diapositiva-10">
+    <div class="eyebrow"><i></i> 21 / Aplicación comercial</div>
+    <h1>¿Podemos <span class="accent">priorizar clientes?</span></h1>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Precision@20 % · Quintil superior mensual</h2>
+        <div class="chart" id="top"></div>
+        <div class="e3-mini-table">
+          <div class="best">
+            <span>Regresión Logística</span>
+            <b>69,81 %</b>
+            <small>Lift: 1,71x</small>
+          </div>
+          <div>
+            <span>Regla frecuencia</span>
+            <b>67,59 %</b>
+            <small>Lift: 1,66x</small>
+          </div>
+          <div>
+            <span>Selección aleatoria</span>
+            <b>40,82 %</b>
+            <small>Lift: 1,00x</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+        <div class="e3-hero-stat">
+          <div>
+            <span style="font-size:12px; font-weight:700; letter-spacing:.07em; color:#eef4fa; text-transform:uppercase;">Ventaja vs. Frecuencia</span>
+            <div class="big">+2,22 pp</div>
+          </div>
+          <div style="text-align:right;">
+            <strong style="display:block; color:#eef4fa; font-size:16px;">IC 95 %: [0,19; 4,62] pp</strong>
+            <small style="color:#aabbd0; font-size:12px;">3.000 réplicas bootstrap por cliente</small>
+          </div>
+        </div>
+
+        <div class="chart short" id="ci"></div>
+
+        <div class="e3-banner">
+          <b>ALCANCE · </b>
+          Mejora positiva pero moderada. Concentrar propensión observada no demuestra efecto causal ni rentabilidad sin conocer márgenes y costos.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 5 (22): CONFIABILIDAD Y LÍMITES ============ -->
+  <section class="slide" id="diapositiva-11">
+    <div class="eyebrow"><i></i> 22 / Confiabilidad y límites</div>
+    <h1>Un buen promedio puede <span class="accent">ocultar errores</span></h1>
+
+    <div class="tabs" id="limtabs">
+      <button type="button" class="active" onclick="limits('profile',this)">1 · Perfiles de cliente</button>
+      <button type="button" onclick="limits('cal',this)">2 · Calibración</button>
+      <button type="button" onclick="limits('importance',this)">3 · Importancia de variables</button>
+      <button type="button" onclick="limits('sensitivity',this)">4 · Sensibilidad temporal</button>
     </div>
 
-  </div>
+    <div class="grid">
+      <div class="panel">
+        <div id="limcontrols"></div>
+        <div class="chart" id="limits"></div>
+      </div>
+      <div class="panel" id="limtext"></div>
+    </div>
+  </section>
 
-</section>
+  <!-- ============ LÁMINA 6 (23): PREGUNTA DE INVESTIGACIÓN ============ -->
+  <section class="slide" id="diapositiva-12-rq">
+    <div class="eyebrow"><i></i> 23 / Conclusiones</div>
+    <h1>¿Qué <span class="accent">respondimos</span> realmente?</h1>
 
-<!-- ============ FIN DE LA PRESENTACIÓN ============== -->
+    <div class="e3-rq-hero">
+      <span class="e3-rq-label">Pregunta de investigación</span>
+      <p class="e3-rq-text">
+        «¿Es posible anticipar la <em>recompra mensual</em> de un cliente mediante su <em>comportamiento transaccional reciente</em> y el <em>contexto del negocio</em>?»
+      </p>
+    </div>
+
+    <div class="grid three">
+      <div class="panel e3-pillar">
+        <span class="e3-pillar-num">01</span>
+        <h3>El EDA orienta, la validación comprueba</h3>
+        <p>Variables como los días distintos de compra y el gasto aportaron poder predictivo; en cambio, la estacionalidad por trimestre no mejoró los resultados.</p>
+      </div>
+
+      <div class="panel e3-pillar">
+        <span class="e3-pillar-num">02</span>
+        <h3>La mejor métrica no decide sola</h3>
+        <p>La Regresión Logística igualó estadísticamente al Random Forest con mucha mayor interpretabilidad.</p>
+      </div>
+
+      <div class="panel e3-pillar">
+        <span class="e3-pillar-num">03</span>
+        <h3>El promedio oculta sesgos por perfil</h3>
+        <p>Baja sensibilidad en clientes ocasionales y subestimación de probabilidades en picos estacionales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 7 (24): CONCLUSIONES Y RECOMENDACIONES ============ -->
+  <section class="slide" id="diapositiva-12-lim">
+    <div class="eyebrow"><i></i> 24 / Síntesis final</div>
+    <h1>Conclusiones y <span class="accent">recomendaciones</span></h1>
+
+    <div class="grid">
+      <div class="panel" style="display:flex; flex-direction:column;">
+        <h2 style="color:#f3b75d;">Limitaciones metodológicas</h2>
+        <div class="e3-bold-list">
+          <div class="e3-bold-item warn">
+            <strong>Cobertura temporal corta (2 años de registros y 3 meses de prueba)</strong>
+          </div>
+          <div class="e3-bold-item warn">
+            <strong>Dependencia longitudinal por clientes repetidos entre cortes</strong>
+          </div>
+          <div class="e3-bold-item warn">
+            <strong>Independencia parcial del conjunto de prueba</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="display:flex; flex-direction:column;">
+        <h2 style="color:#35d6ba;">Recomendaciones antes de implementar</h2>
+        <div class="e3-bold-list">
+          <div class="e3-bold-item next">
+            <strong>Validar sobre series multianuales independientes</strong>
+          </div>
+          <div class="e3-bold-item next">
+            <strong>Recalibrar probabilidades ante cambios estacionales</strong>
+          </div>
+          <div class="e3-bold-item next">
+            <strong>Incorporar costos monetarios reales de error</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LÁMINA 8 (25): DESPEDIDA ============ -->
+  <section class="slide" id="diapositiva-13">
+    <div class="eyebrow"><i></i> Cierre · Preguntas</div>
+
+    <div class="thanks-layout">
+      <div class="thanks-left">
+        <h1 class="thanks-title">
+          Muchas gracias
+        </h1>
+
+        <div class="thanks-rule"></div>
+
+        <div class="thanks-info">
+          <div>
+            <b>Integrantes</b>
+            <span>Paula Briceño · Valentina Cabrera · Daniela Zambrano</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="thanks-right">
+        <div class="thanks-question">¿Alguna duda?</div>
+      </div>
+    </div>
+  </section>
 
 </main>
 <aside class="notes" hidden="" id="notes"></aside>
 <footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer>
+
 <!-- No modificar plotly.min.js: es la biblioteca que dibuja las gráficas. -->
 <script src="assets/plotly.min.js"></script>
+<script>
+  // Envolver Plotly para mostrar etiquetas numéricas sin afectar ejes horizontales
+  (function() {
+    if (typeof Plotly === 'undefined') return;
+
+    function formatVal(v, isPct) {
+      if (v === null || v === undefined || isNaN(v)) return '';
+      const num = Number(v);
+      if (isPct) {
+        const pct = num <= 1.0001 ? num * 100 : num;
+        return pct.toFixed(2).replace('.', ',') + ' %';
+      }
+      return num.toFixed(4).replace('.', ',');
+    }
+
+    function enhancePlotlyArgs(target, traces, layout) {
+      const id = typeof target === 'string' ? target : (target && target.id) || '';
+      if (id === 'chart-global' || id === 'cm-rl' || id === 'cm-freq') {
+        return { traces, layout };
+      }
+
+      const yIsPct = (layout && layout.yaxis && String(layout.yaxis.tickformat || '').includes('%')) || id === 'top';
+      let maxValY = 0;
+      let maxValX = 0;
+      let hasVerticalBarOrLine = false;
+      let hasHorizBar = false;
+
+      const newTraces = (traces || []).map((t, idx) => {
+        const copy = Object.assign({}, t);
+
+        // 1. Gráficos de barras (verticales y horizontales)
+        if (copy.type === 'bar') {
+          const isHoriz = copy.orientation === 'h';
+          const vals = isHoriz ? copy.x : copy.y;
+          if (Array.isArray(vals)) {
+            vals.forEach(v => {
+              const n = Number(v);
+              if (isHoriz) {
+                if (n > maxValX) maxValX = n;
+              } else {
+                if (n > maxValY) maxValY = n;
+              }
+            });
+            if (!copy.text) {
+              copy.text = vals.map(v => formatVal(v, !isHoriz && yIsPct));
+            }
+          }
+          if (isHoriz) {
+            hasHorizBar = true;
+          } else {
+            hasVerticalBarOrLine = true;
+          }
+          copy.textposition = 'outside';
+          copy.textfont = Object.assign({ color: '#eef4fa', size: 12 }, copy.textfont || {});
+          copy.cliponaxis = false;
+        }
+
+        // 2. Gráficos de líneas (scatter)
+        if (copy.type === 'scatter' && Array.isArray(copy.y)) {
+          hasVerticalBarOrLine = true;
+          copy.y.forEach(v => { if (Number(v) > maxValY) maxValY = Number(v); });
+
+          if (id === 'ci') {
+            copy.mode = 'markers+text';
+            copy.text = ['0,19', '+2,22 pp', '4,62'];
+            copy.textposition = ['bottom center', 'top center', 'bottom center'];
+            copy.textfont = { color: '#35d6ba', size: 14 };
+            copy.cliponaxis = false;
+          } else {
+            const baseMode = copy.mode || 'lines+markers';
+            if (!baseMode.includes('text')) copy.mode = baseMode + '+text';
+            if (!copy.text) {
+              copy.text = copy.y.map(v => formatVal(v, yIsPct));
+            }
+            copy.textposition = idx % 2 === 0 ? 'top center' : 'bottom center';
+            copy.textfont = Object.assign({
+              color: idx % 2 === 0 ? '#35d6ba' : '#8aa9dc',
+              size: 12
+            }, copy.textfont || {});
+            copy.cliponaxis = false;
+          }
+        }
+
+        return copy;
+      });
+
+      const newLayout = Object.assign({}, layout || {});
+      newLayout.autosize = true;
+
+      if (hasVerticalBarOrLine && maxValY > 0 && id !== 'ci') {
+        const yAxis = Object.assign({}, newLayout.yaxis || {});
+        if (!yAxis.range) {
+          yAxis.range = [0, maxValY * 1.18];
+        }
+        newLayout.yaxis = yAxis;
+      }
+
+      if (hasHorizBar && maxValX > 0) {
+        const xAxis = Object.assign({}, newLayout.xaxis || {});
+        if (!xAxis.range) {
+          xAxis.range = [0, maxValX * 1.28];
+        }
+        newLayout.xaxis = xAxis;
+        newLayout.margin = Object.assign({}, newLayout.margin || {}, {
+          l: Math.max((newLayout.margin && newLayout.margin.l) || 0, 135),
+          r: Math.max((newLayout.margin && newLayout.margin.r) || 0, 45)
+        });
+      }
+
+      return { traces: newTraces, layout: newLayout };
+    }
+
+    const origNewPlot = Plotly.newPlot.bind(Plotly);
+    Plotly.newPlot = function(target, traces, layout, config) {
+      const enhanced = enhancePlotlyArgs(target, traces, layout);
+      return origNewPlot(target, enhanced.traces, enhanced.layout, Object.assign({ responsive: true }, config || {}));
+    };
+
+    if (Plotly.react) {
+      const origReact = Plotly.react.bind(Plotly);
+      Plotly.react = function(target, traces, layout, config) {
+        const enhanced = enhancePlotlyArgs(target, traces, layout);
+        return origReact(target, enhanced.traces, enhanced.layout, Object.assign({ responsive: true }, config || {}));
+      };
+    }
+  })();
+</script>
 <script src="assets/datos.js"></script>
 <script src="assets/notas.js"></script>
 <script>
-  NOTES[13] = "Muchas gracias por su atención. ¿Tienen alguna pregunta?";
+  // Guion hablado distribuido en las 8 láminas (visible al presionar la tecla N)
+  NOTES[9] = `LÁMINA 18 · DESEMPEÑO EN EL CONJUNTO DE PRUEBA
+
+• Tomando la configuración definida en validación —la regresión logística con regularización L2, C igual a 0,1 y umbral de 0,2734—, evaluamos el modelo definitivo sobre las 5.395 observaciones del conjunto de prueba, correspondientes a septiembre, octubre y noviembre de 2011, donde la tasa real de recompra sube al 40,82 %.
+
+• En capacidad de ordenamiento global, el modelo supera tanto a la regla de frecuencia como a las referencias triviales: alcanza un Average Precision de 0,6339 y un ROC-AUC de 0,6820, frente a 0,5644 y 0,6505 de la regla de frecuencia.
+
+• Es importante destacar que el F1-Score del modelo es 0,5859, muy cercano al 0,5797 del clasificador trivial que predice siempre recompra. Esto ocurre porque, al ser alta la prevalencia real en prueba, predecir siempre positivo infla artificialmente el F1. Por eso, el F1 aislado no basta para demostrar ventaja; son el AP y el ROC-AUC los que prueban que el modelo realmente ordena mejor a los compradores potenciales.`;
+
+  NOTES[10] = `LÁMINA 19 · COMPORTAMIENTO MES A MES Y TABLA DE MÉTRICAS
+
+• Al desagregar el desempeño mes a mes dentro del trimestre de prueba, vemos cómo responde el modelo a la dinámica comercial.
+
+• El rendimiento cae ligeramente en octubre cuando baja la actividad y repunta en noviembre con el cierre de año, pero supera de forma consistente a la regla de frecuencia en los tres meses.
+
+• [Opcional: pulsar el botón "Tabla de métricas globales" para mostrar el cuadro completo frente a todas las líneas base].`;
+
+  NOTES[11] = `LÁMINA 20 · FALSOS POSITIVOS Y MATRICES DE CONFUSIÓN
+
+• Ahora, al aplicar el umbral de decisión de 0,2734 para clasificar en sí o no recompra, vemos lado a lado el compromiso entre los dos errores del negocio.
+
+• El modelo eleva el recall de 50,27 % a 69,07 % —reduciendo los falsos negativos al detectar 1.521 compras reales frente a 1.107 de la regla de frecuencia—, pero a costa de casi duplicar los falsos positivos, pasando de 762 a 1.469 clientes marcados como compradores que finalmente no volvieron, lo que baja la precisión al 50,87 %.`;
+
+  NOTES[12] = `LÁMINA 21 · PRIORIZACIÓN DE CLIENTES (TOP 20 %)
+
+• Dado que clasificar toda la base con un umbral fijo genera muchos falsos positivos, evaluamos un escenario más realista: priorizar cada mes únicamente al 20 % de clientes con mayor puntuación predictiva.
+
+• En prueba, el 69,81 % de los clientes ubicados en ese 20 % superior efectivamente recompró, lo que representa un Lift de 1,71 veces frente a elegir clientes al azar. En comparación con la regla de frecuencia —que logra un 67,59 % y un Lift de 1,66—, nuestro modelo obtiene una ventaja de 2,22 puntos porcentuales.
+
+• Para medir la incertidumbre sin ignorar que un mismo cliente aparece varias veces, aplicamos 3.000 remuestreos bootstrap pareados por cliente: el intervalo de confianza del 95 % va de 0,19 a 4,62 puntos porcentuales. Es una mejora estadísticamente positiva, aunque moderada y sensible a cómo se resuelven los empates en la regla de frecuencia. Además, concentrar clientes con alta probabilidad de volver no prueba que enviarles una campaña genere compras adicionales ni que sea rentable sin conocer los costos reales.`;
+
+  NOTES[13] = `LÁMINA 22 · CONFIABILIDAD Y LÍMITES
+
+• Para saber hasta dónde confiar en el modelo más allá de las métricas globales, auditamos cuatro aspectos clave.
+
+• [Pestaña 1 · Perfiles] Primero, por perfil histórico de compra: en los 3.526 clientes ocasionales —con una sola compra previa—, el recall cae a 39,45 %, dejando sin identificar el 60,55 % de las recompras efectivas. En cambio, en los 1.493 recurrentes detecta el 97,73 %, pero marca como positivos al 95,45 %, disparando los falsos positivos al 92,85 %; y en los 376 frecuentes predice positivo al 100 %, sin discriminar dentro del grupo.
+
+• [Pestaña 2 · Calibración] Segundo, en calibración probabilística, el Brier Score en prueba es 0,2169: mejora un 12,1 % frente a una predicción constante (0,2467), pero se deteriora respecto a validación (0,1925). Además, el modelo subestima las probabilidades en 5,97 puntos porcentuales —estima 34,85 % en promedio frente al 40,82 % real, llegando a 9,61 puntos de brecha en noviembre— porque fue entrenado en un período con menor tasa base (33,62 %).
+
+• [Pestaña 3 · Importancia] Tercero, la importancia por permutación en validación confirma que los días distintos de compra y el gasto histórico concentran casi toda la capacidad discriminativa, mientras que el trimestre aporta prácticamente cero.
+
+• [Pestaña 4 · Sensibilidad temporal] Cuarto, al evaluar ventanas alternativas en desarrollo, tres meses de historia mejoran el ROC-AUC y la relación AP/prevalencia, pero dos meses obtienen el mayor AP absoluto para predicción mensual, mientras que ampliar el horizonte objetivo a dos meses sube la prevalencia a 52,60 % y cambia por completo el problema.`;
+
+  NOTES[14] = `LÁMINA 23 · RESPUESTA A LA PREGUNTA DE INVESTIGACIÓN
+
+• Volviendo a nuestra pregunta inicial —si es posible anticipar la recompra mensual de un cliente mediante su comportamiento transaccional reciente y el contexto del negocio—: la respuesta es que sí, dentro de las condiciones evaluadas y con límites muy claros.
+
+• En lo metodológico, comprobamos tres cosas:
+  1) Primero, que las asociaciones del EDA deben validarse temporalmente antes de asumir que mejoran la predicción: variables como los días distintos de compra y el gasto aportaron poder predictivo, mientras que la estacionalidad por trimestre no mejoró los resultados;
+  2) Segundo, que un modelo lineal regularizado iguala estadísticamente a un modelo complejo como Random Forest pero con mucha mayor interpretabilidad;
+  3) Y tercero, que el rendimiento promedio oculta tanto descalibración estacional como dificultades para separar clientes ocasionales de recurrentes.`;
+
+  NOTES[15] = `LÁMINA 24 · CONCLUSIONES Y RECOMENDACIONES
+
+• Por último, la principal limitación del estudio es la cobertura temporal: trabajamos con apenas dos años de registros y evaluamos sobre una ventana de prueba de solo tres meses, lo cual es insuficiente para capturar ciclos anuales completos o cambios estructurales en los hábitos de compra.
+
+• Sumado a la dependencia entre observaciones de un mismo cliente y a la ausencia de costos monetarios reales para ponderar falsos positivos frente a falsos negativos, el modelo sirve hoy como apoyo para priorizar segmentos, pero requiere validación sobre varios años de historia y recalibración antes de automatizar decisiones comerciales.`;
+
+  NOTES[16] = "Muchas gracias por su atención. Quedamos atentas a sus preguntas.";
 </script>
 <script>
-  // Solo configura qué cuatro diapositivas pertenecen a esta expositora.
-  window.ML_EXPOSITORA = { offset: 8, label: "EXPOSITORA 3 · RESULTADOS Y LIMITACIONES" };
+  window.ML_EXPOSITORA = { offset: 8, label: "EXPOSITORA 3 · RESULTADOS Y CONCLUSIONES" };
 </script>
 <script src="assets/graficas.js"></script>
+<script>
+  // 1. Gráfico de barras de la Lámina 1 (todas las métricas en formato 0,xxxx)
+  function renderGlobalChart() {
+    const elChart = document.getElementById('chart-global');
+    if (!elChart || typeof Plotly === 'undefined') return;
+
+    const metricas = ['AP', 'ROC-AUC', 'F1-Score', 'Recall', 'Precisión'];
+    const traces = [
+      {
+        name: 'Regresión Logística',
+        x: metricas,
+        y: [0.6339, 0.6820, 0.5859, 0.6907, 0.5087],
+        type: 'bar',
+        marker: { color: '#35d6ba' },
+        text: ['0,6339', '0,6820', '0,5859', '0,6907', '0,5087'],
+        textposition: 'outside',
+        textfont: { color: '#eef4fa', size: 12.5 },
+        cliponaxis: false
+      },
+      {
+        name: 'Regla frecuencia (≥ 2)',
+        x: metricas,
+        y: [0.5644, 0.6505, 0.5438, 0.5027, 0.5923],
+        type: 'bar',
+        marker: { color: '#8aa9dc' },
+        text: ['0,5644', '0,6505', '0,5438', '0,5027', '0,5923'],
+        textposition: 'outside',
+        textfont: { color: '#aabbd0', size: 12.5 },
+        cliponaxis: false
+      },
+      {
+        name: 'Siempre 1 (trivial)',
+        x: metricas,
+        y: [0.4082, 0.5000, 0.5797, 1.0000, 0.4082],
+        type: 'bar',
+        marker: { color: '#f3b75d' },
+        text: ['0,4082', '0,5000', '0,5797', '1,0000', '0,4082'],
+        textposition: 'outside',
+        textfont: { color: '#f3b75d', size: 12.5 },
+        cliponaxis: false
+      }
+    ];
+
+    const layout = {
+      barmode: 'group',
+      bargap: 0.22,
+      bargroupgap: 0.08,
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      font: { color: '#eef4fa', family: 'system-ui, Arial, sans-serif' },
+      margin: { l: 45, r: 15, t: 30, b: 42 },
+      yaxis: {
+        range: [0, 1.15],
+        gridcolor: '#2a4059',
+        zerolinecolor: '#2a4059',
+        tickformat: '.2f'
+      },
+      xaxis: { gridcolor: 'rgba(0,0,0,0)' },
+      legend: {
+        orientation: 'h',
+        y: 1.13,
+        x: 0.5,
+        xanchor: 'center',
+        font: { size: 13 }
+      }
+    };
+
+    Plotly.newPlot(elChart, traces, layout, { displayModeBar: false, responsive: true });
+  }
+
+  // 2. Renderizar ambas matrices de confusión encuadradas en Lámina 3
+  function renderBothMatrices() {
+    if (typeof Plotly === 'undefined') return;
+
+    function plotSingleMatrix(divId, zVals, textVals, colorMax) {
+      const el = document.getElementById(divId);
+      if (!el) return;
+
+      const trace = [{
+        z: zVals,
+        x: ['Pred. 0', 'Pred. 1'],
+        y: ['Real 1', 'Real 0'],
+        type: 'heatmap',
+        colorscale: [
+          [0, '#1b2c41'],
+          [0.5, '#256b69'],
+          [1, colorMax]
+        ],
+        showscale: false,
+        text: textVals,
+        texttemplate: '<b>%{text}</b>',
+        textfont: { size: 15, color: '#eef4fa' },
+        xgap: 3,
+        ygap: 3
+      }];
+
+      const layout = {
+        paper_bgcolor: 'rgba(0,0,0,0)',
+        plot_bgcolor: 'rgba(0,0,0,0)',
+        font: { color: '#eef4fa', family: 'system-ui, Arial, sans-serif', size: 12 },
+        margin: { l: 52, r: 10, t: 10, b: 36 },
+        xaxis: { side: 'bottom', fixedrange: true },
+        yaxis: { fixedrange: true }
+      };
+
+      Plotly.newPlot(el, trace, layout, { displayModeBar: false, responsive: true });
+      setTimeout(() => Plotly.Plots.resize(el), 30);
+    }
+
+    // Regresión Logística: VN=1724, FP=1469, FN=681, VP=1521
+    plotSingleMatrix(
+      'cm-rl',
+      [[681, 1521], [1724, 1469]],
+      [['681<br><span style="font-size:11px;font-weight:400;">FN</span>', '1.521<br><span style="font-size:11px;font-weight:400;">VP</span>'],
+       ['1.724<br><span style="font-size:11px;font-weight:400;">VN</span>', '1.469<br><span style="font-size:11px;font-weight:400;">FP</span>']],
+      '#35d6ba'
+    );
+
+    // Regla de frecuencia: VN=2431, FP=762, FN=1095, VP=1107
+    plotSingleMatrix(
+      'cm-freq',
+      [[1095, 1107], [2431, 762]],
+      [['1.095<br><span style="font-size:11px;font-weight:400;">FN</span>', '1.107<br><span style="font-size:11px;font-weight:400;">VP</span>'],
+       ['2.431<br><span style="font-size:11px;font-weight:400;">VN</span>', '762<br><span style="font-size:11px;font-weight:400;">FP</span>']],
+      '#5882b8'
+    );
+  }
+
+  // 3. Alternar entre AP mensual y Tabla de métricas globales en Lámina 2
+  function switchTestView(mode, btn) {
+    document.getElementById('btn-monthly').classList.toggle('active', mode === 'monthly');
+    document.getElementById('btn-table').classList.toggle('active', mode === 'table');
+
+    const vMonthly = document.getElementById('view-monthly');
+    const vTable = document.getElementById('view-table');
+
+    if (mode === 'monthly') {
+      vMonthly.style.display = 'grid';
+      vTable.style.display = 'none';
+      if (typeof test === 'function') test('monthly', btn);
+      if (typeof Plotly !== 'undefined' && document.getElementById('test')) {
+        Plotly.Plots.resize('test');
+      }
+    } else {
+      vMonthly.style.display = 'none';
+      vTable.style.display = 'block';
+    }
+  }
+
+  // 4. Convertir cualquier <select> que graficas.js inserte en #limcontrols en botones
+  (function() {
+    const limControls = document.getElementById('limcontrols');
+    if (!limControls) return;
+    const observer = new MutationObserver(() => {
+      const sel = limControls.querySelector('select');
+      if (!sel || sel.dataset.buttonized) return;
+      sel.dataset.buttonized = '1';
+      sel.style.display = 'none';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'tabs';
+      wrap.style.marginBottom = '8px';
+
+      Array.from(sel.options).forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = opt.textContent;
+        if (idx === sel.selectedIndex) b.className = 'active';
+        b.onclick = () => {
+          wrap.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+          b.classList.add('active');
+          sel.value = opt.value;
+          sel.dispatchEvent(new Event('change'));
+        };
+        wrap.appendChild(b);
+      });
+      limControls.appendChild(wrap);
+    });
+    observer.observe(limControls, { childList: true });
+  })();
+
+  // 5. Enlazar las 8 diapositivas con sus gráficas
+  const dibujarOriginal = draw;
+  draw = function(i) {
+    if (i === 8) {
+      renderGlobalChart();
+      return;
+    }
+    if (i === 9) {
+      switchTestView('monthly', document.getElementById('btn-monthly'));
+      return;
+    }
+    if (i === 10) {
+      renderBothMatrices();
+      return;
+    }
+    if (i === 11) {
+      return dibujarOriginal(9);
+    }
+    if (i === 12) {
+      return dibujarOriginal(10);
+    }
+  };
+</script>
 <script src="assets/navegacion.js"></script>
 </body>
 </html>
