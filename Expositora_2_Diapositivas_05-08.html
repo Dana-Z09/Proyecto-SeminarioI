@@ -1324,6 +1324,114 @@
 </section>
 <!-- ============ FIN DIAPOSITIVA 08 ============ -->
 
+<!-- ============ DIAPOSITIVA FINAL EXPO 2: INICIO ============ -->
+<section class="slide" id="diapositiva-final-expo2">
+  <div class="eyebrow"
+       style="display:flex;align-items:center;gap:12px;
+              color:#35d6ba;font-weight:700;
+              letter-spacing:.12em;font-size:15px;">
+    <i style="display:block;width:34px;height:2px;
+              background:#35d6ba;"></i>
+    18 / SELECCIÓN DEL MODELO
+  </div>
+
+  <h1>
+    Rendimiento comparable, <span class="accent">menor complejidad</span>
+  </h1>
+
+  <p class="subtitle">
+    Comparación de los modelos candidatos en validación temporal y validación externa.
+  </p>
+
+  <div class="panel" style="padding:22px 24px;">
+    <table style="width:100%; border-collapse:collapse; font-size:15px; line-height:1.35;">
+      <thead>
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.12);">
+          <th style="text-align:left; padding:10px 12px;">Modelo</th>
+          <th style="text-align:center; padding:10px 12px;">AP CV</th>
+          <th style="text-align:center; padding:10px 12px;">AP validación</th>
+          <th style="text-align:center; padding:10px 12px;">F1 validación</th>
+          <th style="text-align:left; padding:10px 12px;">Robustez observada</th>
+          <th style="text-align:left; padding:10px 12px;">Interpretabilidad</th>
+          <th style="text-align:left; padding:10px 12px;">Costo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:rgba(53,214,186,0.10); border-bottom:1px solid rgba(255,255,255,0.08);">
+          <td style="padding:12px;"><b>Regresión logística</b></td>
+          <td style="text-align:center; padding:12px;"><b>0,5812</b></td>
+          <td style="text-align:center; padding:12px;"><b>0,6116</b></td>
+          <td style="text-align:center; padding:12px;"><b>0,5502</b></td>
+          <td style="padding:12px;">Desempeño estable y competitivo.</td>
+          <td style="padding:12px;">Alta: coeficientes y dirección del efecto.</td>
+          <td style="padding:12px;">Bajo.</td>
+        </tr>
+
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+          <td style="padding:12px;">Random Forest</td>
+          <td style="text-align:center; padding:12px;">0,5826</td>
+          <td style="text-align:center; padding:12px;">0,6140</td>
+          <td style="text-align:center; padding:12px;">0,5583</td>
+          <td style="padding:12px;">Ligera ventaja en AP, pero sensible a complejidad.</td>
+          <td style="padding:12px;">Media-baja.</td>
+          <td style="padding:12px;">Medio.</td>
+        </tr>
+
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+          <td style="padding:12px;">SVM lineal</td>
+          <td style="text-align:center; padding:12px;">0,5811</td>
+          <td style="text-align:center; padding:12px;">0,6116</td>
+          <td style="text-align:center; padding:12px;">0,5490</td>
+          <td style="padding:12px;">Muy similar a logística.</td>
+          <td style="padding:12px;">Media.</td>
+          <td style="padding:12px;">Medio.</td>
+        </tr>
+
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+          <td style="padding:12px;">KNN</td>
+          <td style="text-align:center; padding:12px;">0,5649</td>
+          <td style="text-align:center; padding:12px;">0,5928</td>
+          <td style="text-align:center; padding:12px;">0,5443</td>
+          <td style="padding:12px;">Depende más de escala y vecinos.</td>
+          <td style="padding:12px;">Media.</td>
+          <td style="padding:12px;">Alto en predicción.</td>
+        </tr>
+
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.08);">
+          <td style="padding:12px;">Árbol de decisión</td>
+          <td style="text-align:center; padding:12px;">0,5599</td>
+          <td style="text-align:center; padding:12px;">0,5905</td>
+          <td style="text-align:center; padding:12px;">0,5491</td>
+          <td style="padding:12px;">Más sensible a la profundidad elegida.</td>
+          <td style="padding:12px;">Alta.</td>
+          <td style="padding:12px;">Bajo.</td>
+        </tr>
+
+        <tr>
+          <td style="padding:12px;">Regla de frecuencia</td>
+          <td style="text-align:center; padding:12px;">0,5081</td>
+          <td style="text-align:center; padding:12px;">0,5310</td>
+          <td style="text-align:center; padding:12px;">0,5337</td>
+          <td style="padding:12px;">Muy simple y útil como referencia.</td>
+          <td style="padding:12px;">Muy alta.</td>
+          <td style="padding:12px;">Muy bajo.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1frs; margin-top:18px;">
+    <div class="call">
+      <b>Selección final:</b> elegimos <span class="accent">regresión logística</span> porque ofreció un rendimiento
+      prácticamente igual al de Random Forest, pero con menor complejidad y mayor interpretabilidad.
+    </div>
+
+
+  <div class="source">
+  </div>
+</section>
+<!-- ============ DIAPOSITIVA FINAL EXPO 2: FIN ============== -->
+
 </main>
 <aside class="notes" hidden="" id="notes"></aside>
 <footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer>
