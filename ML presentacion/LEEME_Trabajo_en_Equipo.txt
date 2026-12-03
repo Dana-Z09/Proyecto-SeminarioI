@@ -1,0 +1,43 @@
+PRESENTACIÓN INTERACTIVA — TRABAJO EN EQUIPO
+============================================
+
+1. Cada expositora modifica SOLAMENTE su archivo:
+   - Expositora_1_Diapositivas_01-04.html
+   - Expositora_2_Diapositivas_05-08.html
+   - Expositora_3_Diapositivas_09-12.html
+
+2. Para previsualizar su parte, hacer doble clic en SU archivo HTML.
+   Conserva los cuatro gráficos/diapositivas interactivos y el guion (N).
+
+3. Para presentar TODO en orden (12 diapositivas), abrir
+   Presentacion_Final_Integrada.html.
+   Este archivo carga directamente las tres partes, así que los cambios
+   guardados por cada una aparecen en el conjunto SIN copiar ni pegar.
+
+4. IMPORTANTE: los cuatro HTML deben quedar en la MISMA carpeta, con los
+   mismos nombres. Si se envían a alguien, enviar el ZIP completo.
+
+5. Edición recomendada: abrir en Visual Studio Code (VS Code).
+   Buscar el comentario "DIAPOSITIVA 01" (o 05, 09) con Ctrl+F.
+   Cambiar texto y composición dentro del bloque <section> correspondiente.
+   Las funciones de los gráficos y las notas están en el segundo bloque
+   <script> cerca del final. Plotly está empaquetado arriba y no se debe editar.
+
+6. Compartir carpeta con Drive, Dropbox o GitHub. Como son TRES archivos
+   independientes, cada expositora puede guardar cambios en el suyo sin
+   sobrescribir el trabajo de las demás. Para modificaciones simultáneas
+   y control de versiones es preferible un repositorio GitHub privado.
+
+7. Si el navegador limita la apertura de archivos locales, abrir la carpeta
+   con la extensión Live Server de VS Code y utilizar el enlace local.
+
+8. Atajos: flechas para avanzar/retroceder; N para guion; botón Pantalla
+   completa. Cada parte funciona sin conexión a internet.
+
+IMPORTANTE SOBRE LAS GRÁFICAS:
+  Los valores están extraídos de los resultados guardados en los Colab.
+  Si una persona cambia código de un gráfico en su HTML, ese cambio se
+  conserva en la presentación integrada, ya que se muestra ese mismo HTML.
+
+ARCHIVOS DE ORIGEN: Presentacion_ML_Interactiva.html
+GENERADOR DE ESTA DIVISIÓN: dividir_presentacion.py

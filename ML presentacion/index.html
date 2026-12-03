@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Presentaci&oacute;n integrada &middot; Proyecto ML
+  </title>
+  <link href="assets/integracion.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <b>
+    UNIMET &middot; PROYECTO FINAL DE MACHINE LEARNING
+   </b>
+   <span id="topic">
+    EXPOSITORA 1 &middot; DATOS Y PROBLEMA
+   </span>
+  </header>
+  <div class="progress">
+   <div id="bar">
+   </div>
+  </div>
+  <main>
+   <iframe allow="fullscreen" id="viewer" title="Diapositivas interactivas de Machine Learning">
+   </iframe>
+  </main>
+  <footer>
+   <div class="group">
+    <button id="prev" onclick="step(-1)" type="button">
+     &larr; Anterior
+    </button>
+    <span id="position">
+     01 / 12
+    </span>
+    <button id="next" onclick="step(1)" type="button">
+     Siguiente &rarr;
+    </button>
+   </div>
+   <div class="desktop" id="person">
+    EXPOSITORA 1 &middot; 1&mdash;4
+   </div>
+   <div class="group">
+    <button onclick="childMsg({kind:'ml-notes'})" title="Mostrar u ocultar el guion (N)">
+     Guion (N)
+    </button>
+    <button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()" title="Pantalla completa">
+     Pantalla completa
+    </button>
+   </div>
+  </footer>
+  <script src="assets/integracion.js">
+  </script>
+ </body>
+</html>
+

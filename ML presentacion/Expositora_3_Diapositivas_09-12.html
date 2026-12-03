@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expositora 3 · Diapositivas 9–12 · Proyecto ML</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+  <!-- Diapositivas 9 a 12: edita los bloques <section> de aquí abajo. -->
+<header><span>UNIMET · SEMINARIO MACHINE LEARNING</span><span id="speaker"></span></header>
+<div class="progress" id="progress"></div>
+<main id="deck">
+  <!-- ============ DIAPOSITIVA 09: INICIO ============ -->
+<section class="slide" id="diapositiva-09">
+ <div class="eyebrow">
+  09 / Evaluaci&oacute;n final
+ </div>
+ <h1>
+  Mejor discriminaci&oacute;n, m&aacute;s falsos positivos
+ </h1>
+ <div class="grid">
+  <div class="panel">
+   <div class="tabs">
+    <button class="active" onclick="test('all',this)">
+     M&eacute;tricas
+    </button>
+    <button onclick="test('monthly',this)">
+     AP mensual
+    </button>
+   </div>
+   <div class="chart" id="test">
+   </div>
+  </div>
+  <div class="panel">
+   <h2>
+    Matriz de confusi&oacute;n
+   </h2>
+   <select id="cmselect" onchange="cm()">
+    <option value="0">
+     Regresi&oacute;n log&iacute;stica
+    </option>
+    <option value="1">
+     Regla de frecuencia
+    </option>
+   </select>
+   <div class="chart" id="cm">
+   </div>
+  </div>
+ </div>
+ <div class="call">
+  5.395 observaciones &middot; septiembre&ndash;noviembre 2011 &middot; Recall 69,07 % vs 50,27 %.
+ </div>
+ <div class="source">
+  Modelos &middot; resultados de prueba
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 09: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 10: INICIO ============ -->
+<section class="slide" id="diapositiva-10">
+ <div class="eyebrow">
+  10 / Aplicaci&oacute;n complementaria
+ </div>
+ <h1>
+  &iquest;Podemos priorizar clientes?
+ </h1>
+ <div class="grid">
+  <div class="panel">
+   <h2>
+    Precision@20 %
+   </h2>
+   <div class="chart" id="top">
+   </div>
+  </div>
+  <div class="panel">
+   <div class="big">
+    +2,22 pp
+   </div>
+   <p>
+    IC bootstrap 95 %: 0,19 a 4,62 pp
+   </p>
+   <div class="chart short" id="ci">
+   </div>
+   <small>
+    Seleccionar las puntuaciones m&aacute;s altas no demuestra que una campa&ntilde;a provoque recompras.
+   </small>
+  </div>
+ </div>
+ <div class="source">
+  Modelos &middot; Precision@20 % y Lift@20 %
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 10: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 11: INICIO ============ -->
+<section class="slide" id="diapositiva-11">
+ <div class="eyebrow">
+  11 / Confiabilidad y l&iacute;mites
+ </div>
+ <h1>
+  Un buen promedio puede ocultar errores
+ </h1>
+ <div class="tabs" id="limtabs">
+  <button class="active" onclick="limits('profile',this)">
+   Perfiles
+  </button>
+  <button onclick="limits('cal',this)">
+   Calibraci&oacute;n
+  </button>
+  <button onclick="limits('importance',this)">
+   Importancia
+  </button>
+  <button onclick="limits('sensitivity',this)">
+   Sensibilidad temporal
+  </button>
+ </div>
+ <div class="grid">
+  <div class="panel">
+   <div id="limcontrols">
+   </div>
+   <div class="chart" id="limits">
+   </div>
+  </div>
+  <div class="panel" id="limtext">
+  </div>
+ </div>
+ <div class="source">
+  Modelos &middot; confiabilidad; EDA &middot; sensibilidad posterior (LR y RF, desarrollo)
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 11: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 12: INICIO ============ -->
+<section class="slide" id="diapositiva-12">
+ <div class="eyebrow">
+  12 / Conclusiones
+ </div>
+ <h1>
+  &iquest;Qu&eacute; respondimos realmente?
+ </h1>
+ <h2 class="accent">
+  S&iacute;, dentro de las condiciones evaluadas.
+ </h2>
+ <div class="grid three">
+  <div class="panel">
+   <div class="metric">
+    01
+   </div>
+   <p>
+    El EDA orienta decisiones que deben comprobarse.
+   </p>
+  </div>
+  <div class="panel">
+   <div class="metric">
+    02
+   </div>
+   <p>
+    La mejor m&eacute;trica no decide por s&iacute; sola.
+   </p>
+  </div>
+  <div class="panel">
+   <div class="metric">
+    03
+   </div>
+   <p>
+    El rendimiento promedio oculta diferencias por perfil.
+   </p>
+  </div>
+ </div>
+ <div class="call warn">
+  Prueba no completamente independiente: clientes repetidos, EDA inicial del per&iacute;odo completo y consulta previa de resultados RF. Validar en nuevos per&iacute;odos y estudiar ventanas alternativas.
+ </div>
+ <div class="source">
+  Online Retail II &middot; elaboraci&oacute;n propia
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 12: FIN ============== -->
+</main>
+<aside class="notes" hidden="" id="notes"></aside>
+<footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer>
+<!-- No modificar plotly.min.js: es la biblioteca que dibuja las gráficas. -->
+<script src="assets/plotly.min.js"></script>
+<script src="assets/datos.js"></script>
+<script src="assets/notas.js"></script>
+<script>
+  // Solo configura qué cuatro diapositivas pertenecen a esta expositora.
+  window.ML_EXPOSITORA = { offset: 8, label: "EXPOSITORA 3 · RESULTADOS Y LIMITACIONES" };
+</script>
+<script src="assets/graficas.js"></script>
+<script src="assets/navegacion.js"></script>
+</body>
+</html>

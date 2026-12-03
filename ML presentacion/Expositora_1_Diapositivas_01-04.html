@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expositora 1 · Diapositivas 1–4 · Proyecto ML</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+  <!-- Diapositivas 1 a 4: edita los bloques <section> de aquí abajo. -->
+<header><span>UNIMET · SEMINARIO MACHINE LEARNING</span><span id="speaker"></span></header>
+<div class="progress" id="progress"></div>
+<main id="deck">
+  <!-- ============ DIAPOSITIVA 01: INICIO ============ -->
+<section class="slide hero" id="diapositiva-01">
+ <div class="eyebrow">
+  01 / Problema de aprendizaje
+ </div>
+ <h1>
+  &iquest;Podemos anticipar
+  <br/>
+  la
+  <span class="accent">
+   pr&oacute;xima compra????
+  </span>
+ </h1>
+ <p>
+  Predicci&oacute;n de recompra mensual &middot; Online Retail II
+ </p>
+ <div class="flow">
+  <div class="step">
+   Transacciones
+   <br/>
+   <small>
+    Producto &middot; fecha &middot; cantidad &middot; precio &middot; cliente
+   </small>
+  </div>
+  <div class="step">
+   Historial reciente
+   <br/>
+   <small>
+    Construcci&oacute;n de caracter&iacute;sticas
+   </small>
+  </div>
+  <div class="step">
+   &iquest;Recompra?
+   <br/>
+   <span class="accent">
+    0 / 1
+   </span>
+  </div>
+ </div>
+ <p class="source">
+  Proyecto final &middot; Universidad Metropolitana
+ </p>
+</section>
+
+  <!-- ============ DIAPOSITIVA 01: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 02: INICIO ============ -->
+<section class="slide" id="diapositiva-02">
+ <div class="eyebrow">
+  02 / Calidad de datos
+ </div>
+ <h1>
+  Muchos datos &ne; datos listos
+ </h1>
+ <div class="grid">
+  <div class="panel">
+   <div class="big">
+    1.067.371
+   </div>
+   <p>
+    Registros originales
+   </p>
+   <div class="chart short" id="clean">
+   </div>
+  </div>
+  <div class="panel">
+   <div class="metric">
+    22.523
+   </div>
+   <small>
+    Registros de solapamiento entre hojas
+   </small>
+   <div class="metric warn">
+    22,52 %
+   </div>
+   <small>
+    Sin identificador de cliente tras consolidar
+   </small>
+   <hr style="width:100%;border:0;border-top:1px solid #36536e"/>
+   <div class="metric accent">
+    36.595 facturas
+   </div>
+   <p>
+    5.852 clientes &middot; 788.128 l&iacute;neas v&aacute;lidas
+   </p>
+  </div>
+ </div>
+ <div class="call">
+  La unidad de an&aacute;lisis ser&aacute; el cliente, no la l&iacute;nea de producto.
+ </div>
+ <div class="source">
+  EDA &middot; limpieza y construcci&oacute;n de tablas
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 02: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 03: INICIO ============ -->
+<section class="slide" id="diapositiva-03">
+ <div class="eyebrow">
+  03 / EDA &rarr; caracter&iacute;sticas
+ </div>
+ <h1>
+  Los clientes compran de maneras distintas
+ </h1>
+ <div class="grid three">
+  <div class="panel">
+   <h2>
+    Gasto
+   </h2>
+   <div class="chart short" id="spend">
+   </div>
+   <p class="accent">
+    &rarr; Transformaci&oacute;n logar&iacute;tmica
+   </p>
+  </div>
+  <div class="panel">
+   <div class="big">
+    12,09 %
+   </div>
+   <p>
+    Transiciones entre facturas el mismo d&iacute;a
+   </p>
+   <p class="accent">
+    &rarr; D&iacute;as distintos de compra
+   </p>
+  </div>
+  <div class="panel">
+   <div class="big">
+    4.621
+   </div>
+   <p>
+    Referencias de productos
+   </p>
+   <small>
+    98,22 % de dispersi&oacute;n cliente-producto
+   </small>
+   <p class="accent">
+    &rarr; Productos distintos
+   </p>
+  </div>
+ </div>
+ <div class="call compact">
+  RFM + d&iacute;as de compra, ticket promedio, productos distintos, unidades, devoluciones y trimestre = 9 predictores.
+ </div>
+ <div class="source">
+  EDA &middot; clientes, tiempos entre compras y productos
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 03: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 04: INICIO ============ -->
+<section class="slide" id="diapositiva-04">
+ <div class="eyebrow">
+  04 / Formulaci&oacute;n temporal
+ </div>
+ <h1>
+  &iquest;Cu&aacute;nto pasado necesitamos?
+ </h1>
+ <div class="grid">
+  <div class="panel">
+   <div class="metric accent">
+    28 d&iacute;as
+   </div>
+   <p>
+    Mediana entre d&iacute;as de compra
+   </p>
+   <div class="chart short" id="gaps">
+   </div>
+   <small>
+    Comprobaci&oacute;n posterior restringida a entrenamiento.
+   </small>
+  </div>
+  <div class="panel">
+   <h2>
+    Una observaci&oacute;n cliente-mes
+   </h2>
+   <div class="timeline">
+    <div style="flex:1">
+     Mes t&minus;2
+     <br/>
+     Historial
+    </div>
+    <div style="flex:1">
+     Mes t&minus;1
+     <br/>
+     Historial
+    </div>
+    <div style="flex:1;background:#245c55">
+     Mes t
+     <br/>
+     Etiqueta
+    </div>
+   </div>
+   <p>
+    Elegible: al menos una compra v&aacute;lida en el historial.
+   </p>
+   <p>
+    Y = 1 si compra en el mes objetivo; 0 si no.
+   </p>
+   <div class="metric accent">
+    35.803 observaciones
+   </div>
+  </div>
+ </div>
+ <div class="source">
+  EDA &middot; tiempos entre compras y construcci&oacute;n de cohortes
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 04: FIN ============== -->
+</main>
+<aside class="notes" hidden="" id="notes"></aside>
+<footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer>
+<!-- No modificar plotly.min.js: es la biblioteca que dibuja las gráficas. -->
+<script src="assets/plotly.min.js"></script>
+<script src="assets/datos.js"></script>
+<script src="assets/notas.js"></script>
+<script>
+  // Solo configura qué cuatro diapositivas pertenecen a esta expositora.
+  window.ML_EXPOSITORA = { offset: 0, label: "EXPOSITORA 1 · DATOS Y PROBLEMA" };
+</script>
+<script src="assets/graficas.js"></script>
+<script src="assets/navegacion.js"></script>
+</body>
+</html>

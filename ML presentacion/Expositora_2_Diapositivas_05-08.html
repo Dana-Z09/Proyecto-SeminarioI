@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expositora 2 · Diapositivas 5–8 · Proyecto ML</title>
+  <link rel="stylesheet" href="assets/estilos.css">
+</head>
+<body>
+  <!-- Diapositivas 5 a 8: edita los bloques <section> de aquí abajo. -->
+<header><span>UNIMET · SEMINARIO MACHINE LEARNING</span><span id="speaker"></span></header>
+<div class="progress" id="progress"></div>
+<main id="deck">
+  <!-- ============ DIAPOSITIVA 05: INICIO ============ -->
+<section class="slide" id="diapositiva-05">
+ <div class="eyebrow">
+  05 / Estacionalidad
+ </div>
+ <h1>
+  Una asociaci&oacute;n no garantiza una mejora
+ </h1>
+ <div class="grid">
+  <div class="panel">
+   <div class="tabs">
+    <button class="active" onclick="season('revenue',this)">
+     Ingresos
+    </button>
+    <button onclick="season('invoices',this)">
+     Facturas
+    </button>
+    <button onclick="season('clients',this)">
+     Clientes
+    </button>
+   </div>
+   <div class="chart" id="season">
+   </div>
+  </div>
+  <div class="panel">
+   <h2>
+    Recompra por trimestre &middot; train
+   </h2>
+   <div class="chart" id="quarter">
+   </div>
+  </div>
+ </div>
+ <div class="call">
+  A&ntilde;adir trimestre a RFM pr&aacute;cticamente no mejor&oacute; el AP.
+ </div>
+ <div class="source">
+  EDA &middot; evoluci&oacute;n mensual (enero&ndash;noviembre de 2010 y 2011); Modelos &middot; estacionalidad
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 05: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 06: INICIO ============ -->
+<section class="slide" id="diapositiva-06">
+ <div class="eyebrow">
+  06 / Evaluaci&oacute;n temporal
+ </div>
+ <h1>
+  El pasado debe preceder al futuro
+ </h1>
+ <div class="grid">
+  <div class="panel">
+   <div class="big">
+    69,96 %
+   </div>
+   <p>
+    Clientes activos en m&uacute;ltiples meses
+   </p>
+  </div>
+  <div class="panel">
+   <div class="big">
+    95,94 %
+   </div>
+   <p>
+    Clientes de entrenamiento repetidos en varios cortes
+   </p>
+  </div>
+ </div>
+ <div class="timeline">
+  <div style="flex:13">
+   TRAIN &middot; 13 meses
+   <br/>
+   Feb 2010&ndash;Feb 2011
+  </div>
+  <div style="flex:1;background:#6a4e32">
+   Mar
+   <br/>
+   Embargo
+  </div>
+  <div style="flex:4;background:#245c55">
+   VAL &middot; 4
+   <br/>
+   Abr&ndash;Jul
+  </div>
+  <div style="flex:1;background:#6a4e32">
+   Ago
+   <br/>
+   Embargo
+  </div>
+  <div style="flex:3;background:#385c85">
+   TEST &middot; 3
+   <br/>
+   Sep&ndash;Nov
+  </div>
+ </div>
+ <div class="call">
+  6 pliegues expansivos &middot; dependencia intracliente no eliminada
+ </div>
+ <div class="source">
+  Modelos &middot; partici&oacute;n experimental y validaci&oacute;n cruzada
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 06: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 07: INICIO ============ -->
+<section class="slide" id="diapositiva-07">
+ <div class="eyebrow">
+  07 / Metodolog&iacute;a
+ </div>
+ <h1>
+  Cinco algoritmos, tres referencias
+ </h1>
+ <div class="grid">
+  <div class="panel">
+   <h2>
+    Modelos candidatos
+   </h2>
+   <p>
+    Regresi&oacute;n log&iacute;stica &middot; KNN &middot; SVM lineal &middot; &Aacute;rbol de decisi&oacute;n &middot; Random Forest
+   </p>
+   <small>
+    Log y escalado para lineales y KNN, ajustados dentro de cada pliegue.
+   </small>
+  </div>
+  <div class="panel">
+   <h2>
+    L&iacute;neas base
+   </h2>
+   <p>
+    Mayoritaria &middot; Siempre positivo
+   </p>
+   <div class="metric accent">
+    Frecuencia &ge; 2
+   </div>
+   <small>
+    Mediana de frecuencia en train = 1 factura
+   </small>
+  </div>
+ </div>
+ <div class="flow">
+  <div class="step">
+   <b class="accent">
+    AP
+   </b>
+   <br/>
+   Selecci&oacute;n de hiperpar&aacute;metros
+  </div>
+  <div class="step">
+   <b class="accent">
+    F1
+   </b>
+   <br/>
+   Umbral en validaci&oacute;n externa
+  </div>
+ </div>
+ <div class="source">
+  Modelos &middot; preprocesamiento, m&eacute;tricas y l&iacute;neas base
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 07: FIN ============== -->
+  <!-- ============ DIAPOSITIVA 08: INICIO ============ -->
+<section class="slide" id="diapositiva-08">
+ <div class="eyebrow">
+  08 / Selecci&oacute;n
+ </div>
+ <h1>
+  Rendimiento comparable, menor complejidad
+ </h1>
+ <div class="grid">
+  <div class="panel">
+   <h2>
+    Caracter&iacute;sticas &middot; LR
+   </h2>
+   <div class="chart" id="features">
+   </div>
+   <small>
+    Mejora estad&iacute;sticamente significativa.
+   </small>
+  </div>
+  <div class="panel">
+   <div class="tabs">
+    <button class="active" onclick="compare('cv',this)">
+     Validaci&oacute;n cruzada
+    </button>
+    <button onclick="compare('val',this)">
+     Validaci&oacute;n externa
+    </button>
+   </div>
+   <div class="chart" id="compare">
+   </div>
+  </div>
+ </div>
+ <div class="call">
+  Regresi&oacute;n log&iacute;stica &middot; L2 &middot; C = 0,1 &middot; umbral = 0,2734. IC de diferencia LR&ndash;RF en validaci&oacute;n incluye cero.
+ </div>
+ <div class="source">
+  Modelos &middot; experimentos de caracter&iacute;sticas y selecci&oacute;n
+ </div>
+</section>
+
+  <!-- ============ DIAPOSITIVA 08: FIN ============== -->
+</main>
+<aside class="notes" hidden="" id="notes"></aside>
+<footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer>
+<!-- No modificar plotly.min.js: es la biblioteca que dibuja las gráficas. -->
+<script src="assets/plotly.min.js"></script>
+<script src="assets/datos.js"></script>
+<script src="assets/notas.js"></script>
+<script>
+  // Solo configura qué cuatro diapositivas pertenecen a esta expositora.
+  window.ML_EXPOSITORA = { offset: 4, label: "EXPOSITORA 2 · EDA Y MODELOS" };
+</script>
+<script src="assets/graficas.js"></script>
+<script src="assets/navegacion.js"></script>
+</body>
+</html>

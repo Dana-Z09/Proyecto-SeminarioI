@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentación integrada · Proyecto ML</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#0b1425;color:#edf5fb;font:15px system-ui,Arial,sans-serif;display:flex;flex-direction:column}
+header{min-height:52px;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:8px 20px;background:#101d30;border-bottom:1px solid #2a4059}
+header b{letter-spacing:.09em;font-size:13px}header span{color:#9bb5ca;font-size:13px}
+main{position:relative;flex:1;min-height:0}iframe{width:100%;height:100%;display:block;border:0;background:#0b1425}
+footer{min-height:58px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#101d30;border-top:1px solid #2a4059;padding:8px 20px}
+button{font:inherit;color:#edf5fb;background:#20364d;border:1px solid #3c566e;border-radius:9px;padding:9px 14px;cursor:pointer}button:hover{border-color:#35d6ba}button:disabled{opacity:.3;cursor:default}
+#position{min-width:92px;text-align:center;font-weight:700}#person{color:#35d6ba;font-size:13px}.progress{height:3px;background:#193047;width:100%}.progress>div{height:100%;width:8.33%;background:#35d6ba;transition:width .18s}
+.group{display:flex;align-items:center;gap:10px}.divider{width:1px;height:25px;background:#35506a}@media(max-width:700px){header{padding:7px 12px}header span{display:none}footer{padding:8px;gap:6px}button{padding:7px 8px;font-size:12px}.desktop{display:none}}
+</style></head>
+<body>
+<header><b>UNIMET · PROYECTO FINAL DE MACHINE LEARNING</b><span id="topic">EXPOSITORA 1 · DATOS Y PROBLEMA</span></header>
+<div class="progress"><div id="bar"></div></div>
+<main><iframe id="viewer" title="Diapositivas interactivas de Machine Learning" allow="fullscreen"></iframe></main>
+<footer><div class="group"><button id="prev" type="button" onclick="step(-1)">← Anterior</button><span id="position">01 / 12</span><button id="next" type="button" onclick="step(1)">Siguiente →</button></div>
+<div id="person" class="desktop">EXPOSITORA 1 · 1—4</div>
+<div class="group"><button onclick="childMsg({kind:'ml-notes'})" title="Mostrar u ocultar el guion (N)">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()" title="Pantalla completa">Pantalla completa</button></div></footer>
+<script>
+// Estos archivos deben permanecer JUNTOS en la misma carpeta.
+const parts=['Expositora_1_Diapositivas_01-04.html','Expositora_2_Diapositivas_05-08.html','Expositora_3_Diapositivas_09-12.html'];
+const names=['DATOS Y PROBLEMA','EDA Y MODELOS','RESULTADOS Y LIMITACIONES'];
+const frame=document.getElementById('viewer');
+let slide=0,part=-1,pending=null;
+function childMsg(message){if(frame.contentWindow)frame.contentWindow.postMessage(message,'*')}
+function updateUI(){document.getElementById('position').textContent=String(slide+1).padStart(2,'0')+' / 12';document.getElementById('topic').textContent='EXPOSITORA '+(Math.floor(slide/4)+1)+' · '+names[Math.floor(slide/4)];document.getElementById('person').textContent='EXPOSITORA '+(Math.floor(slide/4)+1)+' · '+(Math.floor(slide/4)*4+1)+'—'+(Math.floor(slide/4)*4+4);document.getElementById('bar').style.width=((slide+1)/12*100)+'%';document.getElementById('prev').disabled=slide===0;document.getElementById('next').disabled=slide===11;}
+function go(i){slide=Math.max(0,Math.min(11,i));const dest=Math.floor(slide/4);updateUI();if(dest!==part){part=dest;pending=slide%4;frame.src=parts[dest];}else if(pending!==null){pending=slide%4;}else childMsg({kind:'ml-goto',local:slide%4});}
+function step(d){go(slide+d)}
+frame.addEventListener('load',()=>{const requested=pending===null?slide%4:pending;pending=null;childMsg({kind:'ml-goto',local:requested});});
+window.addEventListener('message',event=>{if(event.source!==frame.contentWindow)return;const msg=event.data||{};
+if(pending===null&&msg.kind==='ml-state'&&Number.isInteger(msg.slide)&&msg.slide>=1&&msg.slide<=12&&Math.floor((msg.slide-1)/4)===part){slide=msg.slide-1;updateUI()}
+if(msg.kind==='ml-boundary'&&Number.isInteger(msg.delta)){step(msg.delta)}});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();step(1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();step(-1)}if(e.key.toLowerCase()==='n')childMsg({kind:'ml-notes'});if(e.key==='Home')go(0);if(e.key==='End')go(11)});
+go(0);
+</script></body></html>
