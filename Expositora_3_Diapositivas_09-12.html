@@ -5,6 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Expositora 3 · Diapositivas 9–12 · Proyecto ML</title>
   <link rel="stylesheet" href="assets/estilos.css">
+
+<style>
+/* Estilos exclusivos de la despedida */
+
+/* ===== Diapositiva final ===== */
+
+#diapositiva-13 {
+    gap: clamp(14px, 2vh, 24px);
+}
+
+#diapositiva-13 .eyebrow {
+    color: #35d6ba;
+    letter-spacing: .12em;
+}
+
+#diapositiva-13 .thanks-layout {
+    display: grid;
+    grid-template-columns: 1.08fr .92fr;
+    gap: clamp(18px, 2vw, 28px);
+    flex: 1;
+    align-items: stretch;
+}
+
+#diapositiva-13 .thanks-left,
+#diapositiva-13 .thanks-right {
+    background: linear-gradient(145deg, #172940, #132238);
+    border: 1px solid #2a4059;
+    border-radius: 18px;
+    padding: clamp(24px, 2.4vw, 36px);
+    box-shadow: 0 8px 26px #0002;
+}
+
+#diapositiva-13 .thanks-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(14px, 2vh, 22px);
+}
+
+#diapositiva-13 .thanks-label {
+    margin: 0;
+    color: #35d6ba;
+    font-size: clamp(14px, 1.2vw, 22px);
+    font-weight: 650;
+    letter-spacing: .04em;
+}
+
+#diapositiva-13 .thanks-title {
+    margin: 0;
+    font-size: clamp(64px, 7vw, 118px);
+    line-height: .95;
+    letter-spacing: -.05em;
+    color: #eef4fa;
+}
+
+#diapositiva-13 .thanks-rule {
+    width: 64px;
+    height: 3px;
+    padding: auto;
+    border-radius: 3px;
+}
+
+#diapositiva-13 .thanks-info {
+    display: grid;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+#diapositiva-13 .thanks-info > div {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #101d30;
+    border: 1px solid #2a4059;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#diapositiva-13 .thanks-info b {
+    color: #35d6ba;
+    font-size: .9em;
+    letter-spacing: .08em;
+}
+
+#diapositiva-13 .thanks-info span {
+    color: #eef4fa;
+    font-size: clamp(15px, 1.2vw, 24px);
+    line-height: 1.35;
+}
+
+#diapositiva-13 .thanks-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 65% 30%, rgba(53,214,186,.08), transparent 45%),
+        linear-gradient(145deg, #17314b, #132238);
+}
+
+#diapositiva-13 .thanks-question {
+    text-align: center;
+    color: #35d6ba;
+    font-weight: 800;
+    font-size: clamp(48px, 5.8vw, 90px);
+    line-height: .98;
+    letter-spacing: -.04em;
+    max-width: 90%;
+}
+
+@media (max-width: 700px) {
+    #diapositiva-13 .thanks-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #diapositiva-13 .thanks-title {
+        font-size: clamp(52px, 13vw, 88px);
+    }
+
+    #diapositiva-13 .thanks-question {
+        font-size: clamp(38px, 10vw, 64px);
+    }
+}
+</style>
+
 </head>
 <body>
   <!-- Diapositivas 9 a 12: edita los bloques <section> de aquí abajo. -->
@@ -176,7 +300,51 @@
  </div>
 </section>
 
-  <!-- ============ DIAPOSITIVA 12: FIN ============== -->
+
+<!-- ============ DIAPOSITIVA FINAL: DESPEDIDA ============== -->
+<section class="slide" id="diapositiva-13">
+
+  <div class="eyebrow">CIERRE · PREGUNTAS</div>
+
+  <div class="thanks-layout">
+
+    <div class="thanks-left">
+      <p class="thanks-label">Proyecto académico · Seminario de Machine Learning</p>
+
+      <h1 class="thanks-title">
+        Muchas gracias
+      </h1>
+
+      <div class="thanks-rule"></div>
+
+      <div class="thanks-info">
+        <div>
+          <b>Proyecto</b>
+          <span>Predicción de recompra a corto plazo en comercio electrónico</span>
+        </div>
+
+        <div>
+          <b>Universidad</b>
+          <span>Universidad Metropolitana · Seminario de Machine Learning</span>
+        </div>
+
+        <div>
+          <b>Equipo</b>
+          <span>Paula Briceño · Valentina Cabrera · Daniela Zambrano</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="thanks-right">
+      <div class="thanks-question">¿Alguna duda?</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ============ FIN DE LA PRESENTACIÓN ============== -->
+
 </main>
 <aside class="notes" hidden="" id="notes"></aside>
 <footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer>
@@ -184,6 +352,9 @@
 <script src="assets/plotly.min.js"></script>
 <script src="assets/datos.js"></script>
 <script src="assets/notas.js"></script>
+<script>
+  NOTES[13] = "Muchas gracias por su atención. ¿Tienen alguna pregunta?";
+</script>
 <script>
   // Solo configura qué cuatro diapositivas pertenecen a esta expositora.
   window.ML_EXPOSITORA = { offset: 8, label: "EXPOSITORA 3 · RESULTADOS Y LIMITACIONES" };

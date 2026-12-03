@@ -233,25 +233,7 @@ h1{font-size:clamp(34px,4.35vw,76px);margin:0;max-width:1250px}h1 em,h2 em{font-
   <div class="call"><b>IDEA CLAVE</b><span>Ya podemos formular una clasificación binaria supervisada. ¿Cómo evaluarla sin mezclar pasado y futuro?</span></div>
   <div class="source"><span>Informe final · Construcción de la base de aprendizaje</span><span>EXPOSITORA 1 · 11/11</span></div>
 </section>
-<section class="slide closing-slide" id="expo1-thanks" data-seconds="10">
-  <div class="eyebrow"><i></i> CIERRE · Preguntas</div>
-  <div class="thanks-wrap">
-    <div class="panel">
-      <div class="mini">CIERRE DE LA PRESENTACIÓN</div>
-      <div class="thanks-mark">Muchas<br>gracias.</div>
-      <p class="subtitle">Gracias por su atención.</p>
-      <div class="closing-list">
-        <div><b>Proyecto</b>Predicción de recompra a corto plazo en comercio electrónico</div>
-        <div><b>Universidad</b>Universidad Metropolitana · Seminario de Machine Learning</div>
-        <div><b>Equipo</b>Paula Briceño · Valentina Cabrera · Daniela Zambrano</div>
-      </div>
-    </div>
-    <div class="panel qbox">
-      <div class="question-mini">¿Se tiene alguna duda?</div>
-    </div>
-  </div>
-  <div class="source"><span>Lámina final de cierre</span><span>PRESENTACIÓN · 13/13</span></div>
-</section>
+
 </main><aside class="notes" hidden id="notes"></aside><footer><button id="prev" onclick="go(-1)">← Anterior</button><span id="counter"></span><button onclick="toggleNotes()">Guion (N)</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button><button id="next" onclick="go(1)">Siguiente →</button></footer><script>
 // Navegación, notas y gráficos exclusivos de la expositora 1.
 const slides=[...document.querySelectorAll('#deck > .slide')];
@@ -267,9 +249,8 @@ const notes=[
   "25 segundos aprox.\n\nNo pudimos vincular de forma inequívoca cada devolución con su compra original. Por eso usamos gasto bruto y un indicador independiente. Observamos que el 91,41 % de los clientes con devoluciones había comprado al menos dos veces, frente al 58,89 % sin devoluciones. Es una asociación, no una causa.",
   "23 segundos aprox.\n\nResumimos los descubrimientos en nueve predictores: RFM, días, ticket, unidades, productos distintos, devolución y trimestre. Son características candidatas, no una garantía de mejora. La siguiente parte de la exposición evaluará, entre otras cosas, el aporte del trimestre y del conjunto ampliado.",
   "34 segundos aprox.\n\nEl EDA inicial sugería que muchas compras ocurrían a uno o dos meses. Elegimos dos meses de historial y uno de predicción. Al repetir el análisis solo en entrenamiento, la mediana fue 28 días y el 75,06 % no superó 60 días. Eso respalda descriptivamente la decisión; no afirma que sea óptima ni elimina la consulta inicial del período completo.",
-  "29 segundos aprox.\n\nEn cada corte elegimos clientes con una compra válida en los dos meses anteriores y construimos sus características. Si en el mes objetivo vuelven a comprar, Y vale uno; si no, cero. Repetimos en 22 cortes hasta noviembre de 2011: 35.803 observaciones de 5.633 clientes. Un cliente puede aparecer varias veces. Ahora debemos evaluar el modelo respetando el orden temporal.",
-  "Lámina de cierre. Puede quedarse en pantalla al terminar la exposición completa para abrir el espacio de preguntas y respuestas."
-];
+  "29 segundos aprox.\n\nEn cada corte elegimos clientes con una compra válida en los dos meses anteriores y construimos sus características. Si en el mes objetivo vuelven a comprar, Y vale uno; si no, cero. Repetimos en 22 cortes hasta noviembre de 2011: 35.803 observaciones de 5.633 clientes. Un cliente puede aparecer varias veces. Ahora debemos evaluar el modelo respetando el orden temporal."
+ ];
 const el=id=>document.getElementById(id);
 let current=0;
 const embedded=window!==window.parent;
