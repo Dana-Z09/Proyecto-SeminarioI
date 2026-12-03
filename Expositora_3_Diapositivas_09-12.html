@@ -1080,7 +1080,8 @@
         return { traces, layout };
       }
 
-      const yIsPct = (layout && layout.yaxis && String(layout.yaxis.tickformat || '').includes('%')) || id === 'top';
+      const yAxisStr = layout && layout.yaxis ? String(layout.yaxis.tickformat || '') + String(layout.yaxis.ticksuffix || '') : '';
+      const yIsPct = yAxisStr.includes('%') || id === 'top';
       let maxValY = 0;
       let maxValX = 0;
       let hasVerticalBarOrLine = false;
@@ -1433,7 +1434,54 @@
     });
     observer.observe(limControls, { childList: true });
   })();
+  const limitsOriginal = window.limits;
+  window.limits = function(tab, btn) {
+    if (typeof limitsOriginal === 'function') {
+      limitsOriginal(tab, btn);
+    }
+    if (tab === 'profile') {
+      const limText = document.getElementById('limtext');
+      if (limText) {
+        limText.innerHTML = `
+          <div style="display:flex; flex-direction:column; justify-content:space-between; height:100%; gap:10px;">
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+              <div style="background:#101d30; border:1px solid #35d6ba; border-radius:10px; padding:10px 8px; text-align:center;">
+                <span style="display:block; font-size:11px; color:#aabbd0; text-transform:uppercase; font-weight:700;">Ocasionales</span>
+                <strong style="display:block; font-size:20px; color:#35d6ba; margin:2px 0;">3.526</strong>
+                <small style="font-size:11px; color:#8aa0b8;">1 compra previa</small>
+              </div>
+              <div style="background:#101d30; border:1px solid #f3b75d; border-radius:10px; padding:10px 8px; text-align:center;">
+                <span style="display:block; font-size:11px; color:#aabbd0; text-transform:uppercase; font-weight:700;">Recurrentes</span>
+                <strong style="display:block; font-size:20px; color:#f3b75d; margin:2px 0;">1.493</strong>
+                <small style="font-size:11px; color:#8aa0b8;">2–3 compras</small>
+              </div>
+              <div style="background:#101d30; border:1px solid #8aa9dc; border-radius:10px; padding:10px 8px; text-align:center;">
+                <span style="display:block; font-size:11px; color:#aabbd0; text-transform:uppercase; font-weight:700;">Frecuentes</span>
+                <strong style="display:block; font-size:20px; color:#8aa9dc; margin:2px 0;">376</strong>
+                <small style="font-size:11px; color:#8aa0b8;">≥ 4 compras</small>
+              </div>
+            </div>
 
+            <div class="e3-error-box good" style="padding:11px 14px;">
+              <div class="e3-error-top">
+                <span>Ocasionales (3.526 clientes)</span>
+                <strong>60,55 %</strong>
+              </div>
+              <p>Recompras reales no detectadas (Recall de apenas <b>39,45 %</b>).</p>
+            </div>
+
+            <div class="e3-error-box bad" style="padding:11px 14px;">
+              <div class="e3-error-top">
+                <span>Recurrentes (1.493 clientes)</span>
+                <strong>92,85 %</strong>
+              </div>
+              <p>Falsos positivos entre quienes no recompraron (y <b>100 %</b> en los <b>376</b> frecuentes).</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+  };
   // 5. Enlazar las 8 diapositivas con sus gráficas
   const dibujarOriginal = draw;
   draw = function(i) {
