@@ -103,6 +103,52 @@ h1{font-size:clamp(34px,4.35vw,76px);margin:0;max-width:1250px}h1 em,h2 em{font-
 .slide .source {
     display: none;
 }
+
+/* Ajustes exclusivos de la lámina 10 */
+
+#expo1-10.active {
+    gap: clamp(8px, 1.2vh, 14px);
+}
+
+#expo1-10 .grid {
+    min-height: 0;
+}
+
+#expo1-10 .panel {
+    justify-content: flex-start;
+    gap: clamp(6px, 1.1vh, 12px);
+    padding: clamp(16px, 1.8vw, 28px);
+}
+
+#expo1-10 .metric {
+    font-size: clamp(30px, 3vw, 48px);
+    line-height: 1.1;
+    margin: 0;
+}
+
+#expo1-10 .track {
+    height: clamp(12px, 2vh, 22px);
+}
+
+#expo1-10 .monthgrid > div {
+    padding: 12px 5px;
+    gap: 5px;
+}
+
+#expo1-10 h2 {
+    font-size: clamp(22px, 2vw, 32px);
+    margin: 0;
+}
+
+#expo1-10 p {
+    margin: 0;
+}
+
+#expo1-10 .call {
+    flex-shrink: 0;
+    font-size: clamp(14px, 1.3vw, 21px);
+}
+
 </style></head>
 <body><header><span>UNIMET · SEMINARIO MACHINE LEARNING</span><span>EXPOSITORA 1 · DATOS Y PROBLEMA</span></header><div class="progress" id="progress"></div><main id="deck">
 
@@ -171,14 +217,130 @@ h1{font-size:clamp(34px,4.35vw,76px);margin:0;max-width:1250px}h1 em,h2 em{font-
   <div class="source"><span>Informe final · Limpieza y agregación</span><span>EXPOSITORA 1 · 04/11</span></div>
 </section>
 
+
 <section class="slide" id="expo1-05" data-seconds="30">
-  <div class="eyebrow"><i></i> 05 / EDA · Gasto</div>
+
+  <div class="eyebrow">
+    <i></i> 05 / EDA · Comportamiento del cliente
+  </div>
+
   <h1>No existe un único <em>cliente típico.</em></h1>
-  <p class="subtitle">El gasto bruto acumulado por cliente es muy desigual.</p>
-  <div class="grid"><div class="panel"><div class="mini">GASTO POR CLIENTE · PERÍODO COMPLETO</div><div class="barrow"><div><span>Mediana</span><b>£860,26</b></div><div class="track"><i class="teal" style="width:29.399240635241767%"></i></div></div><div class="barrow"><div><span>Media</span><b>£2.926,13</b></div><div class="track"><i class="blue" style="width:100%"></i></div></div><small>La media es aproximadamente 3,4 veces la mediana.</small></div><div class="panel"><div class="mini">OTRA SEÑAL DE HETEROGENEIDAD</div><div class="giant">72,35 %</div><p>de los clientes registraron al menos dos facturas válidas.</p><div class="splitbar"><i style="width:72.35%"></i></div><div class="legend"><span>≥ 2 facturas</span><span>1 factura</span></div></div></div>
-  <div class="call"><b>IDEA CLAVE</b><span>RFM + ticket y unidades; conservar extremos plausibles y considerar logaritmos.</span></div>
-  <div class="source"><span>Informe final · Análisis exploratorio; EDA · clientes</span><span>EXPOSITORA 1 · 05/11</span></div>
+
+  <p class="subtitle">
+    De las diferencias entre clientes a las primeras variables predictoras.
+  </p>
+
+  <div class="grid">
+
+    <div class="panel">
+
+      <div class="mini">¿QUÉ DESCUBRIMOS?</div>
+
+      <div class="barrow">
+        <div>
+          <span>Mediana del gasto</span>
+          <b>£860,26</b>
+        </div>
+        <div class="track">
+          <i class="teal" style="width:29.4%"></i>
+        </div>
+      </div>
+
+      <div class="barrow">
+        <div>
+          <span>Media del gasto</span>
+          <b>£2.926,13</b>
+        </div>
+        <div class="track">
+          <i class="blue" style="width:100%"></i>
+        </div>
+      </div>
+
+      <small>
+        La media es 3,4 veces la mediana: fuerte asimetría.
+      </small>
+
+      <div style="border-top:1px solid var(--line); margin:8px 0"></div>
+
+      <div class="metric accent">72,35 %</div>
+
+      <p>De los clientes registraron al menos dos facturas válidas.</p>
+
+      <div class="splitbar">
+        <i style="width:72.35%"></i>
+      </div>
+
+      <div class="legend">
+        <span>≥ 2 facturas</span>
+        <span>1 factura</span>
+      </div>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="mini">¿QUÉ VARIABLES CONSTRUIMOS?</div>
+
+      <h2 class="accent">Enfoque RFM</h2>
+
+      <div class="feature">
+        <b>R</b>
+        <span>
+          Recencia
+          <small>Días desde la última compra.</small>
+        </span>
+      </div>
+
+      <div class="feature">
+        <b>F</b>
+        <span>
+          Frecuencia
+          <small>Número de facturas válidas.</small>
+        </span>
+      </div>
+
+      <div class="feature">
+        <b>M</b>
+        <span>
+          Gasto monetario
+          <small>Importe bruto acumulado.</small>
+        </span>
+      </div>
+
+      <div style="border-top:1px solid var(--line); margin:8px 0"></div>
+
+      <div class="mini">VARIABLES COMPLEMENTARIAS</div>
+
+      <div class="feature">
+        <b>T</b>
+        <span>
+          Ticket promedio
+          <small>Gasto promedio por factura.</small>
+        </span>
+      </div>
+
+      <div class="feature">
+        <b>U</b>
+        <span>
+          Unidades
+          <small>Volumen total adquirido.</small>
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="call">
+    <b>DECISIÓN METODOLÓGICA</b>
+    <span>
+      Conservar valores extremos plausibles de mayoristas y considerar
+      transformaciones logarítmicas para reducir la asimetría.
+    </span>
+  </div>
+
 </section>
+
 
 <section class="slide" id="expo1-06" data-seconds="30">
   <div class="eyebrow"><i></i> 06 / EDA · Frecuencia</div>
@@ -216,13 +378,123 @@ h1{font-size:clamp(34px,4.35vw,76px);margin:0;max-width:1250px}h1 em,h2 em{font-
   <div class="source"><span>Informe final · Espacio de entrada; notebook · construcción de variables</span><span>EXPOSITORA 1 · 09/11</span></div>
 </section>
 
+
 <section class="slide" id="expo1-10" data-seconds="34">
-  <div class="eyebrow"><i></i> 10 / Diseño temporal</div>
-  <h1>¿Cuánto pasado necesitamos <em>para mirar al futuro?</em></h1>
-  <p class="subtitle">Intervalos entre días distintos de compra · comprobación posterior en entrenamiento.</p>
-  <div class="grid"><div class="panel"><div class="mini">PROPORCIÓN ACUMULADA DE INTERVALOS</div><div class="metric accent">28 días</div><small>Mediana</small><div class="barrow"><div><span>Hasta 30 días</span><b>52,23 %</b></div><div class="track"><i class="blue" style="width:52.23%"></i></div></div><div class="barrow"><div><span>Hasta 60 días</span><b>75,06 %</b></div><div class="track"><i class="teal" style="width:75.06%"></i></div></div></div><div class="panel"><div class="mini">DISEÑO ELEGIDO</div><div class="monthgrid"><div><b>Mes −2</b><small>Historial</small></div><div><b>Mes −1</b><small>Historial</small></div><div class="target"><b>Mes 0</b><small>Predicción</small></div></div><h2>2 meses → 1 mes</h2><p>Capturar actividad reciente y anticipar la recompra mensual.</p><small class="warn">Respaldo descriptivo, no prueba de optimalidad.</small></div></div>
-  <div class="call"><b>IDEA CLAVE</b><span>La elección inicial usó el EDA completo; la comprobación en entrenamiento no elimina esa limitación.</span></div>
-  <div class="source"><span>Informe final · Justificación del diseño temporal; anexo 1</span><span>EXPOSITORA 1 · 10/11</span></div>
+
+  <div class="eyebrow">
+    <i></i> 10 / Diseño temporal
+  </div>
+
+  <h1>Diseño <em>temporal</em></h1>
+
+  <p class="subtitle">
+    Intervalos entre días distintos de compra.
+  </p>
+
+  <div class="grid">
+
+    <div class="panel">
+
+      <div class="mini accent">01 · EDA INICIAL — PERÍODO COMPLETO</div>
+
+      <div class="metric accent">32 días</div>
+      <small>Mediana de los intervalos</small>
+
+      <div class="barrow">
+        <div>
+          <span>Hasta 30 días</span>
+          <b>49,04 %</b>
+        </div>
+        <div class="track">
+          <i class="blue" style="width:49.04%"></i>
+        </div>
+      </div>
+
+      <div class="barrow">
+        <div>
+          <span>Hasta 60 días</span>
+          <b>70,84 %</b>
+        </div>
+        <div class="track">
+          <i class="teal" style="width:70.84%"></i>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--line); margin:6px 0"></div>
+
+      <div class="mini accent">02 · DECISIÓN</div>
+
+      <div class="monthgrid">
+        <div>
+          <b>Mes −2</b>
+          <small>Historial</small>
+        </div>
+        <div>
+          <b>Mes −1</b>
+          <small>Historial</small>
+        </div>
+        <div class="target">
+          <b>Mes 0</b>
+          <small>Predicción</small>
+        </div>
+      </div>
+
+      <small>
+        Dos meses de historial y un mes de predicción.
+      </small>
+
+    </div>
+
+    <div class="panel">
+
+      <div class="mini accent">03 · COMPROBACIÓN POSTERIOR</div>
+
+      <small>Exclusivamente en entrenamiento.</small>
+
+      <div class="metric accent">28 días</div>
+      <small>Mediana de los intervalos</small>
+
+      <div class="barrow">
+        <div>
+          <span>Hasta 30 días</span>
+          <b>52,23 %</b>
+        </div>
+        <div class="track">
+          <i class="blue" style="width:52.23%"></i>
+        </div>
+      </div>
+
+      <div class="barrow">
+        <div>
+          <span>Hasta 60 días</span>
+          <b>75,06 %</b>
+        </div>
+        <div class="track">
+          <i class="teal" style="width:75.06%"></i>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--line); margin:6px 0"></div>
+
+      <h2>Respaldo descriptivo</h2>
+
+      <p>Los resultados respaldan la configuración inicial.</p>
+
+      <small class="warn">
+        No demuestran que sea la configuración óptima.
+      </small>
+
+    </div>
+
+  </div>
+
+  <div class="call">
+    <b>LIMITACIÓN METODOLÓGICA</b>
+    <span>
+      El EDA inicial incluyó el período posteriormente reservado para prueba.
+    </span>
+  </div>
+
 </section>
 
 <section class="slide" id="expo1-11" data-seconds="29">
